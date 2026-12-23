@@ -1,0 +1,100 @@
+/* ==========================================================================
+   MTOTO & LISHE - ROTATING PRODUCT RING (home page)
+   Products themselves are edited in data.json (home > shop > products).
+   ========================================================================== */
+
+/* ---------- 1. Section and stage ---------- */
+.products-section { overflow: hidden; }
+.product-ring { --ring-card: 230px; text-align: center; }
+.ring-stage {
+  position: relative;
+  height: 370px;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+.ring-stage:active { cursor: grabbing; }
+
+/* ---------- 2. Product cards in the ring ---------- */
+.ring-item {
+  position: absolute;
+  left: 50%;
+  top: 115px;
+  width: var(--ring-card);
+  height: var(--ring-card);
+  padding: 0;
+  border: 4px solid #fff;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #e9eee8;
+  box-shadow: 0 18px 35px rgba(18,63,50,.22);
+  cursor: pointer;
+}
+.ring-item img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+.ring-item span {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  padding: 7px 8px;
+  border-radius: 14px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+  background: rgba(12,61,43,.72);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+/* ---------- 3. Play button and product name buttons ---------- */
+.ring-controls { display: flex; justify-content: center; gap: 14px; margin-top: 22px; }
+.ring-arrow {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(18,63,50,.25);
+  background: #fff;
+  color: #123f32;
+}
+.ring-arrow:hover { background: #123f32; color: #fff; }
+.ring-choices { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 22px 0; }
+.ring-choice {
+  padding: 10px 18px;
+  border-radius: 30px;
+  border: 1px solid #123f32;
+  background: transparent;
+  color: #123f32;
+  font-size: 12px;
+  font-weight: 600;
+}
+.ring-choice.active { background: #123f32; color: #fff; }
+
+/* ---------- 4. Product details box ---------- */
+.ring-info {
+  max-width: 720px;
+  min-height: 150px;
+  margin: auto;
+  padding: 26px 30px;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border-radius: 22px;
+  border: 1px solid rgba(18,63,50,.18);
+  background: linear-gradient(145deg,rgba(255,255,255,.85),rgba(224,238,224,.7));
+  box-shadow: 0 18px 40px rgba(18,63,50,.1);
+}
+.ring-info h3 { margin: 0; color: #123f32; font-size: 20px; }
+.ring-info strong { color: #e0751f; }
+.ring-info p { margin: 6px 0 0; font-size: 13px; color: #4d6055; }
+.ring-info .button { white-space: nowrap; }
+
+/* ---------- 5. Phones ---------- */
+@media (max-width: 700px) {
+  .product-ring { --ring-card: 165px; }
+  .ring-stage { height: 300px; }
+  .ring-item { top: 110px; border-radius: 18px; }
+  .ring-item span { font-size: 9px; }
+  .ring-info { flex-direction: column; text-align: center; padding: 22px 18px; }
+}

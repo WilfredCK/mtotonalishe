@@ -1,0 +1,525 @@
+{
+  "_README": [
+    "HOW TO EDIT THIS WEBSITE",
+    "1. Change only the text between quotation marks on the RIGHT side of each colon.",
+    "2. Lines starting with _ (like _help) are notes. They never appear on the website.",
+    "3. Put new pictures in the images folder, then write their path here, e.g. images/my-photo.jpg",
+    "4. Keep the commas, brackets and quotation marks. No comma after the LAST item in a list.",
+    "5. To add an item, copy a whole { ... } block, paste it after the previous one, and put a comma between them.",
+    "Sections: site | header | footer | donation | home | about | work | contact"
+  ],
+  "site": {
+    "_help": "SECTION 1 - Name, browser tab title, logo and main WhatsApp link",
+    "name": "MTOTO & LISHE",
+    "tagline": "WE SAVE SMILES",
+    "pageTitle": "Mtoto & Lishe — We Save Smiles",
+    "pageDescription": "Mtoto & Lishe — nourishing children and building healthier futures across Tanzania.",
+    "logo": "images/logo.png",
+    "logoAlt": "Mtoto & Lishe logo",
+    "brandFirst": "MTOTO",
+    "brandJoiner": "&",
+    "brandLast": "LISHE",
+    "donationWhatsapp": "https://wa.me/255735123456",
+    "loadingText": "A brighter tomorrow is growing…"
+  },
+  "header": {
+    "_help": "SECTION 2 - Top menu",
+    "home": "Home",
+    "about": "Our story",
+    "work": "Our impact",
+    "contact": "Contact",
+    "supportButton": "Give support"
+  },
+  "footer": {
+    "_help": "SECTION 3 - Bottom of every page",
+    "text": "Together, we can fight malnutrition and give every child a healthier tomorrow.",
+    "storyLink": "Our story",
+    "impactLink": "Our impact",
+    "involvedLink": "Get involved",
+    "donateLink": "Make a donation",
+    "bottomLine": "Every child deserves a healthy beginning."
+  },
+  "donation": {
+    "_help": "SECTION 4 - Donation popup. The numbers in 'channels' also show on the Contact page. CHECK THEM CAREFULLY: people send money to these.",
+    "eyebrow": "YOUR KINDNESS MATTERS",
+    "title": "Put care into action.",
+    "intro": "You can donate via the following channels:",
+    "channels": [
+      {
+        "name": "M-Pesa Paybill",
+        "value": "123466"
+      },
+      {
+        "name": "Airtel Money",
+        "value": "+255 735 123 456"
+      },
+      {
+        "name": "Tigo Pesa",
+        "value": "+255 713 123 456"
+      },
+      {
+        "name": "CRDB",
+        "value": "123466"
+      },
+      {
+        "name": "NMB",
+        "value": "+255 735 123 456"
+      },
+      {
+        "name": "NBC",
+        "value": "+255 713 123 456"
+      }
+    ],
+    "whatsappButton": "Donate or ask us",
+    "supportButton": "Support a child"
+  },
+  "home": {
+    "_help": "SECTION 5 - HOME PAGE",
+    "hero": {
+      "_help": "Big sliding photos at the top. Add or remove slides freely.",
+      "eyebrow": "NOURISHING TOMORROW",
+      "title": "Helping children grow",
+      "titleHighlight": "stronger & healthier.",
+      "lead": "We provide nutritious meals and nutrition education to orphanage centers and vulnerable communities so children can thrive.",
+      "exploreButton": "Explore our impact",
+      "sideText": "TANZANIA · COMMUNITY · CARE",
+      "slides": [
+        {
+          "image": "images/child-1.jpg",
+          "caption": "Child smiling"
+        },
+        {
+          "image": "images/child-2.jpg",
+          "caption": "Child eating"
+        },
+        {
+          "image": "images/child-3.jpg",
+          "caption": "Child at table"
+        },
+        {
+          "image": "images/child-4.jpg",
+          "caption": "Child smiling"
+        },
+        {
+          "image": "images/child-5.jpg",
+          "caption": "Child playing"
+        },
+        {
+          "image": "images/child-6.jpg",
+          "caption": "Child studying"
+        },
+        {
+          "image": "images/child-7.jpg",
+          "caption": "Child outdoors"
+        },
+        {
+          "image": "images/child-8.jpg",
+          "caption": "Child eating"
+        },
+        {
+          "image": "images/child-9.jpg",
+          "caption": "Child smiling"
+        },
+        {
+          "image": "images/child-10.jpg",
+          "caption": "Child playing"
+        }
+      ]
+    },
+    "ticker": {
+      "_help": "Moving words strip",
+      "items": [
+        "NOURISHING CHILDREN",
+        "BUILDING HEALTHIER COMMUNITIES",
+        "CREATING BRIGHTER FUTURES"
+      ]
+    },
+    "purpose": {
+      "_help": "Our purpose block and figures",
+      "label": "01 — OUR PURPOSE",
+      "note": "Small acts of care. Lasting change in the lives of children and communities.",
+      "title": "Providing Nutrition to Orphanage Centers.",
+      "titleHighlight": "Because every child matters.",
+      "text": "Mtoto & Lishe is a non-profit organization dedicated to improving child nutrition and overall well-being. We partner with local orphanages, schools, and communities to make sure children have access to healthy meals, care, and nutrition education.",
+      "button": "Discover our story",
+      "stats": [
+        {
+          "number": "10,000+",
+          "label": "Children Helped"
+        },
+        {
+          "number": "50",
+          "label": "Orphanages Served"
+        },
+        {
+          "number": "85%",
+          "label": "Successful Cases"
+        }
+      ]
+    },
+    "community": {
+      "_help": "Photo banner with WhatsApp group link",
+      "backgroundImage": "images/child-2.jpg",
+      "eyebrow": "CARE THAT REACHES FURTHER",
+      "title": "Child Nutrition & Care",
+      "text": "Join our community of supporters to provide daily nutritious meals, run training for caregivers, and scale our programs to reach more children.",
+      "button": "Join our community",
+      "link": "https://chat.whatsapp.com/YourGroupInviteCode"
+    },
+    "shop": {
+      "_help": "Rotating products. price and url (WhatsApp order link) belong to each product.",
+      "eyebrow": "SHOP WITH PURPOSE",
+      "title": "Support Our Mission Through Our Products",
+      "text": "Every purchase directly supports child nutrition programs. By buying our products, you help us provide meals, care, and nutrition education to children in need.",
+      "orderButton": "Order via WhatsApp",
+      "products": [
+        {
+          "image": "images/product-flour.jpg",
+          "alt": "Nutritious Flour",
+          "name": "Nutritious Porridge Flour",
+          "description": "Porridge flour from Mtoto & Lishe. Your purchase supports our child nutrition programs.",
+          "price": "TZS 15,000",
+          "url": "https://wa.me/255735123456?text=I%20want%20to%20order%20Nutritious%20Porridge%20Flour"
+        },
+        {
+          "image": "images/product-shirt.jpeg",
+          "alt": "Mtoto & Lishe T-shirt",
+          "name": "Quality kits",
+          "description": "Mtoto & Lishe branded kit. Wear it and support our child nutrition programs.",
+          "price": "TZS 20,000",
+          "url": "https://wa.me/255735123456?text=I%20want%20to%20order%20Quality%20Kits"
+        },
+        {
+          "image": "images/product-oil.jpg",
+          "alt": "Cooking Oil",
+          "name": "Healthy Cooking Oil",
+          "description": "Cooking oil from Mtoto & Lishe. Your purchase supports our child nutrition programs.",
+          "price": "TZS 18,000",
+          "url": "https://wa.me/255735123456?text=I%20want%20to%20order%20Healthy%20Cooking%20Oil"
+        }
+      ]
+    },
+    "joinPanel": {
+      "_help": "Green box at the bottom of the home page",
+      "eyebrow": "BE PART OF THE CHANGE",
+      "titleLine1": "One community.",
+      "titleLine2": "Many brighter futures.",
+      "text": "Join us in providing nutritious meals, caregiver training and practical nutrition education to children who need it most."
+    }
+  },
+  "about": {
+    "_help": "SECTION 6 - OUR STORY PAGE",
+    "hero": {
+      "eyebrow": "OUR STORY · OUR PURPOSE",
+      "titleStart": "Together,",
+      "titleHighlight": "we nourish",
+      "titleEnd": "the future.",
+      "text": "At Mtoto & Lishe, we believe that every child deserves a healthy start in life. Our mission is to fight malnutrition by providing nutritious meals, education, and care to orphanage centers and vulnerable communities across Tanzania.",
+      "image": "images/about-hero.jpg",
+      "caption": "Three children eating nutritious meals"
+    },
+    "who": {
+      "_help": "fanImages: the fan shows the first 4 pictures",
+      "eyebrow": "THE PEOPLE BEHIND THE PURPOSE",
+      "title": "Who We Are",
+      "text": "Mtoto & Lishe is a non-profit organization dedicated to improving child nutrition and overall well-being. We partner with local orphanages, schools, and communities to ensure that children have access to healthy meals, proper care, and education about nutrition.",
+      "button": "See what we do",
+      "fanImages": [
+        {
+          "image": "images/who-right.jpg",
+          "alt": "Caregiver serving food to children"
+        },
+        {
+          "image": "images/child-1.jpg",
+          "alt": "Child smiling"
+        },
+        {
+          "image": "images/child-2.jpg",
+          "alt": "Child eating"
+        },
+        {
+          "image": "images/child-5.jpg",
+          "alt": "Child playing"
+        }
+      ]
+    },
+    "foundation": {
+      "_help": "Vision, Mission, Values. icon can be: vision, mission or values. A card has either 'text' or a 'values' list.",
+      "eyebrow": "WHAT GUIDES US",
+      "title": "Our foundation",
+      "intro": "The principles that shape how we serve children, families and communities.",
+      "backgroundImage": "images/child-4.jpg",
+      "pillars": [
+        {
+          "icon": "vision",
+          "title": "Vision",
+          "text": "A world where every child grows strong, healthy, and empowered to reach their full potential."
+        },
+        {
+          "icon": "mission",
+          "title": "Mission",
+          "text": "To eradicate malnutrition among orphaned and vulnerable children by providing nutritious meals, health education, and community nutrition programs."
+        },
+        {
+          "icon": "values",
+          "title": "Core Values",
+          "values": [
+            "Compassion",
+            "Nutrition First",
+            "Collaboration",
+            "Sustainability"
+          ]
+        }
+      ]
+    },
+    "journey": {
+      "eyebrow": "OUR JOURNEY SO FAR",
+      "stats": [
+        {
+          "number": "10,000+",
+          "label": "Children Fed"
+        },
+        {
+          "number": "50",
+          "label": "Orphanages Supported"
+        },
+        {
+          "number": "85%",
+          "label": "Success Rate",
+          "note": "In nutrition improvement"
+        }
+      ]
+    },
+    "cta": {
+      "eyebrow": "YOUR SUPPORT MAKES A DIFFERENCE",
+      "title": "Join Us in Making a Difference",
+      "text": "Learn more about our work and how you can support our efforts to improve child health and nutrition."
+    }
+  },
+  "work": {
+    "_help": "SECTION 7 - OUR IMPACT PAGE",
+    "hero": {
+      "eyebrow": "OUR WORK · OUR IMPACT",
+      "title": "Impacting lives,",
+      "titleHighlight": "one meal at a time.",
+      "text": "Discover the programs, stories, and partnerships that help us bring nutrition, health, and hope to children across Tanzania. Our key activities include:",
+      "image": "images/work-hero.jpg",
+      "activities": [
+        "Providing nutritious meals to orphanages and vulnerable communities",
+        "Training caregivers on child nutrition and health",
+        "Running community awareness campaigns on balanced diets",
+        "Partnering with schools to support child development"
+      ]
+    },
+    "programs": {
+      "_help": "Past programs slider. Add as many programs as you like.",
+      "eyebrow": "OUR TRACK RECORD",
+      "title": "Our Past Programs",
+      "intro": "A look at initiatives that have helped bring nutrition, knowledge and hope to children.",
+      "label": "PROGRAM",
+      "items": [
+        {
+          "image": "images/program1.jpg",
+          "alt": "Healthy Start 2024",
+          "title": "Healthy Start 2024",
+          "text": "Provided 50,500 meals to 5 orphanages"
+        },
+        {
+          "image": "images/program2.jpg",
+          "alt": "Nutrition Education",
+          "title": "Nutrition Education Campaign",
+          "text": "Trained caregivers on balanced diet planning"
+        },
+        {
+          "image": "images/program3.jpg",
+          "alt": "Feeding Hope",
+          "title": "Feeding Hope",
+          "text": "Delivered emergency food relief during drought"
+        }
+      ]
+    },
+    "events": {
+      "_help": "Upcoming programs. Update 'collected' when money comes in; the bar and percentage work themselves out. Empty collected means 0. contributeLink: leave empty to open the donation popup, or paste a WhatsApp/payment link.",
+      "eyebrow": "GET INVOLVED",
+      "title": "What’s Coming Next",
+      "intro": "Every contribution helps turn an intention into practical support.",
+      "backgroundImage": "images/who-right.jpg",
+      "collectedLabel": "Collected",
+      "neededLabel": "Needed",
+      "fundedLabel": "funded",
+      "contributeButton": "Contribute",
+      "items": [
+        {
+          "date": "October 2025",
+          "title": "School Nutrition Week",
+          "text": "Feeding 1,000 school kids",
+          "needed": "$3,000",
+          "collected": "$3,200",
+          "contributeLink": ""
+        },
+        {
+          "date": "December 2025",
+          "title": "Christmas Meal Drive",
+          "text": "Serving 5,000 festive meals",
+          "needed": "$10,000",
+          "collected": "$7,500",
+          "contributeLink": ""
+        },
+        {
+          "date": "January 2025",
+          "title": "Caregivers Training Program",
+          "text": "Expanding to 10 new orphanages",
+          "needed": "$6,000",
+          "collected": "",
+          "contributeLink": ""
+        }
+      ]
+    },
+    "stories": {
+      "_help": "Success stories slider. Each story has its own picture.",
+      "eyebrow": "PEOPLE & PROGRESS",
+      "title": "Success Stories",
+      "intro": "Real moments of care, progress and hope from the communities we serve.",
+      "label": "STORY",
+      "signoff": "A story of care. A future with hope.",
+      "items": [
+        {
+          "date": "2024",
+          "title": "Mary’s Journey",
+          "text": "From malnutrition to thriving in school after joining our feeding program.",
+          "image": "images/child-1.jpg"
+        },
+        {
+          "date": "2023",
+          "title": "Hope Restored",
+          "text": "A community transformed through nutrition education and local gardens.",
+          "image": "images/child-2.jpg"
+        },
+        {
+          "date": "2022",
+          "title": "New Strength",
+          "text": "Joseph gained weight and energy thanks to regular nutritious meals.",
+          "image": "images/child-3.jpg"
+        }
+      ]
+    },
+    "partners": {
+      "eyebrow": "STRONGER TOGETHER",
+      "_buttonsHelp": "Optional buttons: fill in \"text\" and \"link\" to show one, leave empty to hide. link can be \"donate\" (opens the donation popup), \"mailto:name@example.org\", \"tel:+255...\" or \"https://...\"",
+      "title": "Our Partners",
+      "intro": "Partnerships bring people, knowledge and resources together to make lasting change possible.",
+      "backgroundImage": "images/contact-hero.jpg",
+      "label": "PARTNER",
+      "footerLabel": "UNITED FOR CHILD WELLBEING",
+      "items": [
+        {
+          "image": "images/partner1.jpg",
+          "alt": "Partner Organization 1",
+          "name": "partner 1",
+          "text": "Working together to strengthen support for children and families.",
+          "button": {
+            "text": "",
+            "link": ""
+          }
+        },
+        {
+          "image": "images/partner2.jpg",
+          "alt": "Partner Organization 2",
+          "name": "partner 2",
+          "text": "Sharing commitment, knowledge and practical action for healthier communities.",
+          "button": {
+            "text": "",
+            "link": ""
+          }
+        },
+        {
+          "image": "images/partner3.jpg",
+          "alt": "Partner Organization 3",
+          "name": "partner 3",
+          "text": "Building connections that help nutrition initiatives reach further.",
+          "button": {
+            "text": "",
+            "link": ""
+          }
+        }
+      ]
+    }
+  },
+  "contact": {
+    "_help": "SECTION 8 - CONTACT PAGE",
+    "eyebrow": "LET'S START A CONVERSATION",
+    "title": "We'd love to",
+    "titleHighlight": "hear from you.",
+    "intro": "Whether you want to donate, volunteer, partner with us, or simply ask a question, we’re here for you.",
+    "_buttonsHelp": "Optional buttons: fill in \"text\" and \"link\" to show one, leave empty to hide. link can be \"donate\" (opens the donation popup), \"mailto:name@example.org\", \"tel:+255...\" or \"https://...\"",
+    "emailLabel": "Email",
+    "email": "info@mtotolishe.org",
+    "emailButton": {
+      "text": "",
+      "link": ""
+    },
+    "phoneLabel": "Phone",
+    "phone": "+255 712-945 678",
+    "phoneButton": {
+      "text": "",
+      "link": ""
+    },
+    "addressLabel": "Visit / Post",
+    "address": "Mtoto & Lishe, P.O Box 12945, Dar es Salaam, Tanzania",
+    "addressButton": {
+      "text": "",
+      "link": ""
+    },
+    "donationTitle": "Donation Channels",
+    "donationText": "Choose your most convenient way to give. Every contribution counts.",
+    "donationButton": {
+      "text": "",
+      "link": ""
+    },
+    "form": {
+      "_help": "Message form. formspree is where messages are delivered.",
+      "formspree": "https://formspree.io/f/mwkajnkw",
+      "image": "images/contact-hero.jpg",
+      "imageAlt": "Smiling children",
+      "title": "Send us a message",
+      "intro": "Tell us how you'd like to connect. We'll be glad to hear from you.",
+      "namePlaceholder": "Your name",
+      "emailPlaceholder": "Email address",
+      "subjectPlaceholder": "Subject",
+      "messagePlaceholder": "Write your message…",
+      "button": "Send message",
+      "sending": "Sending…",
+      "success": "Message sent! Thank you.",
+      "error": "Sorry, your message could not be sent. Please try again."
+    },
+    "socialSection": {
+      "eyebrow": "KEEP IN TOUCH",
+      "title": "Stay connected.",
+      "text": "Together, we can fight malnutrition and give every child a healthier tomorrow.",
+      "links": [
+        {
+          "name": "Facebook",
+          "url": "https://www.facebook.com",
+          "symbol": "f"
+        },
+        {
+          "name": "Instagram",
+          "url": "https://www.instagram.com",
+          "symbol": "◎"
+        },
+        {
+          "name": "YouTube",
+          "url": "https://www.youtube.com",
+          "symbol": "▶"
+        },
+        {
+          "name": "WhatsApp",
+          "url": "https://wa.me/1234567890",
+          "symbol": "◉"
+        }
+      ]
+    },
+    "_volunteerHelp": "volunteerUrl is saved here but no button on the site uses it yet.",
+    "volunteerUrl": "https://wa.me/255765517052?text=hey%2C%20i%20want%20to%20volunteer%20for%20mtoto%20na%20lishe"
+  }
+}
