@@ -3,10 +3,10 @@
     "HOW TO EDIT THIS WEBSITE",
     "1. Change only the text between quotation marks on the RIGHT side of each colon.",
     "2. Lines starting with _ (like _help) are notes. They never appear on the website.",
-    "3. Put new pictures in the images folder, then write their path here, e.g. images/my-photo.jpg",
+    "3. Put new pictures in the images folder (small icons in the icons folder), then write their path here.",
     "4. Keep the commas, brackets and quotation marks. No comma after the LAST item in a list.",
     "5. To add an item, copy a whole { ... } block, paste it after the previous one, and put a comma between them.",
-    "Sections: site | header | footer | donation | home | about | work | contact"
+    "Sections: site | settings | header | footer | donation | home | about | work | contact. Colours are in theme.css."
   ],
   "site": {
     "_help": "SECTION 1 - Name, browser tab title, logo and main WhatsApp link",
@@ -22,13 +22,32 @@
     "donationWhatsapp": "https://wa.me/255735123456",
     "loadingText": "A brighter tomorrow is growing…"
   },
+  "settings": {
+    "_help": "BEHAVIOUR - change the numbers to make things faster or slower. Times are in seconds.",
+    "heroSlideSeconds": 5.2,
+    "photoFanSeconds": 2.8,
+    "programSlideSeconds": 3.5,
+    "storySlideSeconds": 6.5,
+    "productRingSpeed": 9,
+    "_productRingSpeedHelp": "degrees per second, 0 stops it",
+    "menuButtonOnDesktop": false,
+    "_menuHelp": "true = use the round menu on computers too"
+  },
   "header": {
     "_help": "SECTION 2 - Top menu",
     "home": "Home",
     "about": "Our story",
     "work": "Our impact",
     "contact": "Contact",
-    "supportButton": "Give support"
+    "supportButton": "Give support",
+    "_iconsHelp": "Pictures in the round menu. Use a file path or an https link.",
+    "icons": {
+      "home": "icons/home.svg",
+      "about": "icons/story.svg",
+      "work": "icons/impact.svg",
+      "contact": "icons/email.svg",
+      "support": "icons/heart.svg"
+    }
   },
   "footer": {
     "_help": "SECTION 3 - Bottom of every page",
@@ -40,38 +59,79 @@
     "bottomLine": "Every child deserves a healthy beginning."
   },
   "donation": {
-    "_help": "SECTION 4 - Donation popup. The numbers in 'channels' also show on the Contact page. CHECK THEM CAREFULLY: people send money to these.",
+    "_help": "SECTION 4 - Donations and the payment popup. 'type' is mobile or bank. 'icon' is a picture path or an https link. CHECK THE NUMBERS: people send money to them.",
     "eyebrow": "YOUR KINDNESS MATTERS",
     "title": "Put care into action.",
-    "intro": "You can donate via the following channels:",
+    "intro": "Choose a payment channel and the amount you want to give.",
     "channels": [
       {
         "name": "M-Pesa Paybill",
-        "value": "123466"
+        "value": "123466",
+        "type": "mobile",
+        "icon": "icons/mobile-money.svg"
       },
       {
         "name": "Airtel Money",
-        "value": "+255 735 123 456"
+        "value": "+255 735 123 456",
+        "type": "mobile",
+        "icon": "icons/mobile-money.svg"
       },
       {
         "name": "Tigo Pesa",
-        "value": "+255 713 123 456"
+        "value": "+255 713 123 456",
+        "type": "mobile",
+        "icon": "icons/mobile-money.svg"
       },
       {
         "name": "CRDB",
-        "value": "123466"
+        "value": "123466",
+        "type": "bank",
+        "icon": "icons/bank.svg"
       },
       {
         "name": "NMB",
-        "value": "+255 735 123 456"
+        "value": "+255 735 123 456",
+        "type": "bank",
+        "icon": "icons/bank.svg"
       },
       {
         "name": "NBC",
-        "value": "+255 713 123 456"
+        "value": "+255 713 123 456",
+        "type": "bank",
+        "icon": "icons/bank.svg"
       }
     ],
+    "supportButton": "Support a child",
     "whatsappButton": "Donate or ask us",
-    "supportButton": "Support a child"
+    "payment": {
+      "_help": "The payment is a DEMO until a real payment service is connected (see donate.js > processPayment). Keep demoNotice while it is a demo.",
+      "currency": "TZS",
+      "minimum": 500,
+      "quickAmounts": [
+        5000,
+        15000,
+        30000,
+        50000
+      ],
+      "demoNotice": "Demo only: no money is taken. To really give today, send to the number shown.",
+      "amountLabel": "Amount",
+      "channelLabel": "Pay with",
+      "phoneLabel": "Your mobile money number",
+      "phonePlaceholder": "+255 7XX XXX XXX",
+      "sendTo": "Send to",
+      "payButton": "Pay",
+      "waitingTitle": "Check your phone…",
+      "waitingText": "A payment request for {amount} by {channel} is being simulated.",
+      "successTitle": "Successfully received (demo)",
+      "successText": "Thank you and be blessed! This was a test of {amount} by {channel}. No money was taken.",
+      "shareButton": "Share with others",
+      "shareText": "Help children smile with Mtoto & Lishe.",
+      "shareCopied": "Link copied. Paste it to a friend!",
+      "closeButton": "Close",
+      "amountError": "Please enter at least {minimum}.",
+      "channelError": "Please choose a payment channel.",
+      "phoneError": "Please enter your mobile number."
+    }
   },
   "home": {
     "_help": "SECTION 5 - HOME PAGE",
@@ -205,6 +265,58 @@
       "titleLine1": "One community.",
       "titleLine2": "Many brighter futures.",
       "text": "Join us in providing nutritious meals, caregiver training and practical nutrition education to children who need it most."
+    },
+    "game": {
+      "_help": "'Make a child smile' game. items: what each amount can provide (price in TZS). jumpAt: the doll jumps from this amount.",
+      "eyebrow": "MAKE A CHILD SMILE",
+      "title": "How big a smile can you give?",
+      "text": "Type or slide an amount and watch the little one respond.",
+      "amountLabel": "I want to donate (TZS)",
+      "placeholder": "0",
+      "step": 1000,
+      "sliderMaximum": 150000,
+      "jumpAt": 50000,
+      "quickAmounts": [
+        5000,
+        15000,
+        30000,
+        50000,
+        100000
+      ],
+      "waitingMessage": "Hello! I am waiting to smile with you.",
+      "smallMessage": "Thank you! Add {more} more and we can provide {item}.",
+      "happyMessage": "Thank you! Now we can afford {items}.",
+      "joyMessage": "Wow, thank you so much! Now we can afford {items}!",
+      "sadMessage": "Oh… my smile is fading. Every bit still helps.",
+      "blessing": "May you be blessed abundantly.",
+      "note": "Amounts shown are estimates to guide your giving.",
+      "items": [
+        {
+          "name": "a warm meal",
+          "price": 5000,
+          "icon": "🍲"
+        },
+        {
+          "name": "porridge flour",
+          "price": 15000,
+          "icon": "🌾"
+        },
+        {
+          "name": "cooking oil",
+          "price": 18000,
+          "icon": "🛢️"
+        },
+        {
+          "name": "clothes",
+          "price": 40000,
+          "icon": "👕"
+        },
+        {
+          "name": "school supplies",
+          "price": 70000,
+          "icon": "📚"
+        }
+      ]
     }
   },
   "about": {
@@ -446,7 +558,13 @@
     }
   },
   "contact": {
-    "_help": "SECTION 8 - CONTACT PAGE",
+    "_help": "SECTION 8 - CONTACT PAGE. Donation channels come first, then 'hear from you'. Icons: change one line to use another picture or https link.",
+    "channelsSection": {
+      "eyebrow": "GIVE WITH EASE",
+      "title": "Our donation channels",
+      "text": "Choose your most convenient way to give. Every contribution counts.",
+      "button": "Donate now"
+    },
     "eyebrow": "LET'S START A CONVERSATION",
     "title": "We'd love to",
     "titleHighlight": "hear from you.",
@@ -454,25 +572,22 @@
     "_buttonsHelp": "Optional buttons: fill in \"text\" and \"link\" to show one, leave empty to hide. link can be \"donate\" (opens the donation popup), \"mailto:name@example.org\", \"tel:+255...\" or \"https://...\"",
     "emailLabel": "Email",
     "email": "info@mtotolishe.org",
+    "emailIcon": "icons/email.svg",
     "emailButton": {
       "text": "",
       "link": ""
     },
     "phoneLabel": "Phone",
     "phone": "+255 712-945 678",
+    "phoneIcon": "icons/phone.svg",
     "phoneButton": {
       "text": "",
       "link": ""
     },
     "addressLabel": "Visit / Post",
     "address": "Mtoto & Lishe, P.O Box 12945, Dar es Salaam, Tanzania",
+    "addressIcon": "icons/address.svg",
     "addressButton": {
-      "text": "",
-      "link": ""
-    },
-    "donationTitle": "Donation Channels",
-    "donationText": "Choose your most convenient way to give. Every contribution counts.",
-    "donationButton": {
       "text": "",
       "link": ""
     },
@@ -496,26 +611,31 @@
       "eyebrow": "KEEP IN TOUCH",
       "title": "Stay connected.",
       "text": "Together, we can fight malnutrition and give every child a healthier tomorrow.",
+      "_iconHelp": "icon: leave empty to show the symbol, or add a picture path / https link",
       "links": [
         {
           "name": "Facebook",
           "url": "https://www.facebook.com",
-          "symbol": "f"
+          "symbol": "f",
+          "icon": ""
         },
         {
           "name": "Instagram",
           "url": "https://www.instagram.com",
-          "symbol": "◎"
+          "symbol": "◎",
+          "icon": ""
         },
         {
           "name": "YouTube",
           "url": "https://www.youtube.com",
-          "symbol": "▶"
+          "symbol": "▶",
+          "icon": ""
         },
         {
           "name": "WhatsApp",
           "url": "https://wa.me/1234567890",
-          "symbol": "◉"
+          "symbol": "◉",
+          "icon": ""
         }
       ]
     },

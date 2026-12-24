@@ -7,12 +7,14 @@
      1. Helpers
      2. Icons
      3. Shared pieces (buttons, headings)
-     4. Header, footer and donation popup
+     4. Header and footer
      5. Pages: Home, About, Work, Contact
      6. Sliders: hero, photo fan, products, programs, stories
      7. Effects: scroll reveal, counters, section photos, card animation
      8. Contact form
      9. Navigation and start-up
+   Other files: donate.js (payment popup), game.js (smile game),
+   menu.js (round menu). Colours: theme.css. Timings: data.json > settings.
    ========================================================================== */
 (() => {
   "use strict";
@@ -22,6 +24,7 @@
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
   const app = $("#app");
   let DATA = null;
+  window.ML = window.ML || {};
 
   // make text from data.json safe to place inside HTML
   const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -29,6 +32,14 @@
   const pad = number => String(number).padStart(2, "0");
   const wrap = (number, length) => ((number % length) + length) % length;
   const prefersReducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // picture path or https link -> picture, anything else (a symbol or emoji) -> text
+  const icon = value => /\.(svg|png|jpe?g|webp|gif)($|\?)|^https?:|^data:/i.test(value || "")
+    ? `<span class="icon-badge" aria-hidden="true"><img src="${esc(value)}" alt="" onerror="this.style.display='none'"></span>`
+    : `<span class="icon-badge" aria-hidden="true">${esc(value)}</span>`;
+
+  // behaviour numbers from data.json > settings
+  const seconds = name => DATA.settings[name] * 1000;
 
   // timers belonging to the page on screen; all are stopped when the page changes
   let timers = [];
@@ -48,9 +59,16 @@
   const heading = (eyebrow, title, intro = "") =>
     `<div class="section-heading reveal"><div><p class="section-kicker">${esc(eyebrow)}</p><h2>${esc(title)}</h2></div>${intro ? `<p>${esc(intro)}</p>` : ""}</div>`;
 
-  // large left / right arrows placed on the sides of a slider
-  const sideArrows = name =>
-    `<button type="button" class="side-arrow side-prev ${name}-prev" aria-label="Previous">‹</button><button type="button" class="side-arrow side-next ${name}-next" aria-label="Next">›</button>`;
+  // the row of dots under every slider
+  const dots = name => `<div class="dots ${name}-dots" role="group" aria-label="Choose a slide"></div>`;
+
+  // fills a row of dots; returns a function that highlights the current one
+  function makeDots(holder, count, choose) {
+    holder.innerHTML = Array.from({ length: count }, (_, i) => `<button type="button" class="dot" aria-label="Show slide ${i + 1}"></button>`).join("");
+    const list = $$(".dot", holder);
+    list.forEach((dot, i) => dot.addEventListener("click", () => choose(i)));
+    return current => list.forEach((dot, i) => { dot.classList.toggle("active", i === current); dot.setAttribute("aria-pressed", String(i === current)); });
+  }
 
   const stats = list => list.map(s =>
     `<div class="stat"><strong class="count-up" data-count="${esc(s.number)}">0</strong><span>${esc(s.label)}</span>${s.note ? `<span>${esc(s.note)}</span>` : ""}</div>`).join("");
@@ -67,11 +85,11 @@
 
   // a row of cards: side by side on wide screens, a swipeable pane on phones
   const swipeRow = (gridClass, cards) =>
-    `<div class="swipe-wrap"><div class="${gridClass} swipe-row">${cards}</div>${sideArrows("swipe")}</div>`;
+    `<div class="swipe-wrap"><div class="${gridClass} swipe-row">${cards}</div>${dots("swipe")}</div>`;
 
-  /* ---------- 4. HEADER, FOOTER AND DONATION POPUP ------------------------ */
+  /* ---------- 4. HEADER AND FOOTER --------------------------------------- */
   function fillFrame() {
-    const { site, header, footer, donation } = DATA;
+    const { site, header, footer } = DATA;
     const brand = `${esc(site.brandFirst)} <i>${esc(site.brandJoiner)}</i> ${esc(site.brandLast)}`;
 
     document.title = site.pageTitle;
@@ -97,27 +115,7 @@
     $("#footer-line").textContent = footer.bottomLine;
     $("#whatsapp-float").href = site.donationWhatsapp;
 
-    $("#donation-modal .eyebrow").textContent = donation.eyebrow;
-    $("#donation-title").textContent = donation.title;
-    $("#donation-intro").textContent = donation.intro;
-    $("#donation-list").innerHTML = donation.channels.map(x => `<div class="donation-item">${esc(x.name)}<b>${esc(x.value)}</b></div>`).join("");
-    $("#donation-whatsapp").href = site.donationWhatsapp;
-    $("#donation-whatsapp").textContent = `${donation.whatsappButton} ↗`;
-  }
-
-  function openModal() {
-    const modal = $("#donation-modal");
-    modal.classList.add("open");
-    modal.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
-    $(".modal-close").focus();
-  }
-
-  function closeModal() {
-    const modal = $("#donation-modal");
-    modal.classList.remove("open");
-    modal.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
+    document.body.classList.toggle("menu-everywhere", DATA.settings.menuButtonOnDesktop === true);
   }
 
   /* ---------- 5. PAGES ---------------------------------------------------- */
@@ -131,10 +129,9 @@
     <section class="home-hero hero-background">
       <div class="hero-background-slides" aria-hidden="true">${hero.slides.map((s, i) => `<div class="hero-slide ${i === 0 ? "active" : ""}" data-caption="${esc(s.caption)}">${safeImg(s.image, s.caption)}</div>`).join("")}</div>
       <div class="hero-shade"></div>
-      ${sideArrows("hero")}
       <div class="container hero-grid">
         <div class="hero-copy reveal"><p class="eyebrow">${esc(hero.eyebrow)}</p><h1>${esc(hero.title)} <em>${esc(hero.titleHighlight)}</em></h1><p>${esc(hero.lead)}</p><div class="hero-actions">${donateButton()}<a class="button button-outline" href="#work">${esc(hero.exploreButton)} <span>↓</span></a></div></div>
-        <div class="hero-visual hero-controls reveal"><span class="hero-caption" id="hero-caption">${esc(hero.slides[0]?.caption)}</span><span class="hero-vertical">${esc(hero.sideText)}</span><div class="hero-counter"><span id="slide-count">01 / ${pad(hero.slides.length)}</span><span class="line"></span></div></div>
+        <div class="hero-visual hero-controls reveal"><span class="hero-caption" id="hero-caption">${esc(hero.slides[0]?.caption)}</span><span class="hero-vertical">${esc(hero.sideText)}</span>${dots("hero")}</div>
       </div>
     </section>
     <div class="ticker"><div class="ticker-track">${words}</div></div>
@@ -147,7 +144,8 @@
       <div class="image-band-copy reveal"><p class="section-kicker">${esc(community.eyebrow)}</p><h2>${esc(community.title)}</h2><p>${esc(community.text)}</p><a class="button button-green" href="${esc(community.link)}" target="_blank" rel="noopener">${esc(community.button)} <span>↗</span></a></div>
     </section>
     <section class="products-section"><div class="container">${heading(shop.eyebrow, shop.title, shop.text)}${productRing(shop)}</div></section>
-    <section class="container join-panel reveal"><div><p class="eyebrow">${esc(joinPanel.eyebrow)}</p><h2>${esc(joinPanel.titleLine1)}<br>${esc(joinPanel.titleLine2)}</h2><p>${esc(joinPanel.text)}</p></div>${donateButton()}</section>`;
+    <section class="container join-panel reveal"><div><p class="eyebrow">${esc(joinPanel.eyebrow)}</p><h2>${esc(joinPanel.titleLine1)}<br>${esc(joinPanel.titleLine2)}</h2><p>${esc(joinPanel.text)}</p></div>${donateButton()}</section>
+    ${window.ML.game.html()}`;
   }
 
   /* 5b. About (Our story) */
@@ -162,7 +160,7 @@
     </section>
     <section class="who-section"><div class="container who-grid">
       <div class="who-copy reveal"><p class="section-kicker">${esc(who.eyebrow)}</p><h2>${esc(who.title)}</h2><p>${esc(who.text)}</p><a href="#work" class="button who-button">${esc(who.button)} <span>↗</span></a></div>
-      <div class="card-fan reveal">${who.fanImages.slice(0, 4).map((c, i) => `<figure class="fan-card" data-pos="${i}">${safeImg(c.image, c.alt)}</figure>`).join("")}${sideArrows("fan")}</div>
+      <div class="fan-column"><div class="card-fan reveal">${who.fanImages.slice(0, 4).map((c, i) => `<figure class="fan-card" data-pos="${i}">${safeImg(c.image, c.alt)}</figure>`).join("")}</div>${dots("fan")}</div>
     </div></section>
     <section class="pillar-section" data-photo="${esc(foundation.backgroundImage)}"><div class="container">${heading(foundation.eyebrow, foundation.title, foundation.intro)}${swipeRow("pillar-grid", foundation.pillars.map(pillar).join(""))}</div></section>
     <section class="impact-block"><div class="container"><p class="eyebrow" style="color:#fff">${esc(journey.eyebrow)}</p><div class="stats-strip">${stats(journey.stats)}</div></div></section>
@@ -213,71 +211,71 @@
       <div class="success-slider" aria-roledescription="carousel">
         <div class="success-stage">
           <div class="success-track">${stories.items.map((s, i) => `<article class="success-slide ${i === 0 ? "is-current" : ""}" aria-hidden="${i !== 0}" style="--story-tone:${tones[i % 3]};--story-photo:url('${esc(s.image)}')"><div class="success-story-content"><span class="success-index">${esc(stories.label)} ${pad(i + 1)} · ${esc(s.date)}</span><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p><span class="success-signoff">${esc(stories.signoff)}</span></div><div class="success-story-mark" aria-hidden="true"><span>${marks[i % 3]}</span></div></article>`).join("")}</div>
-          ${sideArrows("success")}
         </div>
-        <div class="success-controls"><div class="success-dots" role="group" aria-label="Choose a story">${stories.items.map((_, i) => `<button type="button" class="success-dot ${i === 0 ? "active" : ""}" aria-label="Show story ${i + 1}" aria-pressed="${i === 0}"></button>`).join("")}</div></div>
+        ${dots("success")}
       </div>
     </div></section>
     <section class="partner-section" data-photo="${esc(partners.backgroundImage)}"><div class="container">${heading(partners.eyebrow, partners.title, partners.intro)}${swipeRow("partner-grid", partners.items.map((p, i) => `<article class="partner-card reveal"><div class="partner-image">${safeImg(p.image, p.alt)}</div><div class="partner-copy"><span class="partner-number">${esc(partners.label)} / ${pad(i + 1)}</span><h3>${esc(p.name)}</h3><p>${esc(p.text)}</p><span class="partner-link-label">${esc(partners.footerLabel)} <b>↗</b></span>${cardButton(p.button)}</div></article>`).join(""))}</div></section>`;
   }
 
-  /* 5d. Contact */
+  /* 5d. Contact: donation channels first, then "hear from you" */
   function renderContact() {
-    const d = DATA.contact, form = d.form, social = d.socialSection;
-    const detail = (label, value, button) => `<div class="contact-detail"><b>${esc(label)}</b><span>${esc(value)}</span>${cardButton(button)}</div>`;
+    const d = DATA.contact, channels = d.channelsSection, form = d.form, social = d.socialSection;
+    const detail = (image, label, value, button) =>
+      `<div class="contact-detail">${icon(image)}<div><b>${esc(label)}</b><span>${esc(value)}</span>${cardButton(button)}</div></div>`;
+    const channel = c => `<article class="channel-card reveal">${icon(c.icon)}<div><b>${esc(c.name)}</b><span>${esc(c.value)}</span></div></article>`;
 
     return `
+    <section class="channel-section"><div class="container">
+      ${heading(channels.eyebrow, channels.title, channels.text)}
+      ${swipeRow("channel-grid", DATA.donation.channels.map(channel).join(""))}
+      <button type="button" class="button button-orange donate-trigger channel-donate">${esc(channels.button)} <span>↗</span></button>
+    </div></section>
     <section class="contact-layout"><div class="container contact-grid">
       <div class="contact-copy reveal"><p class="section-kicker">${esc(d.eyebrow)}</p><h1>${esc(d.title)} <em>${esc(d.titleHighlight)}</em></h1><p>${esc(d.intro)}</p>
-        <div class="contact-details">${detail(d.emailLabel, d.email, d.emailButton)}${detail(d.phoneLabel, d.phone, d.phoneButton)}${detail(d.addressLabel, d.address, d.addressButton)}</div>
-        <div class="donation-mini"><h3>${esc(d.donationTitle)}</h3><p>${esc(d.donationText)}</p>${DATA.donation.channels.map(x => `<p><b>${esc(x.name)}:</b> ${esc(x.value)}</p>`).join("")}${cardButton(d.donationButton)}</div>
+        <div class="contact-details">${detail(d.emailIcon, d.emailLabel, d.email, d.emailButton)}${detail(d.phoneIcon, d.phoneLabel, d.phone, d.phoneButton)}${detail(d.addressIcon, d.addressLabel, d.address, d.addressButton)}</div>
       </div>
       <div class="form-card reveal">${safeImg(form.image, form.imageAlt)}<h2>${esc(form.title)}</h2><p>${esc(form.intro)}</p>
         <form id="contact-form" action="${esc(form.formspree)}" method="POST"><div class="form-grid"><input name="name" placeholder="${esc(form.namePlaceholder)}" autocomplete="name" required><input type="email" name="email" placeholder="${esc(form.emailPlaceholder)}" autocomplete="email" required><input class="full" name="subject" placeholder="${esc(form.subjectPlaceholder)}" required></div><textarea name="message" placeholder="${esc(form.messagePlaceholder)}" required></textarea><button class="button button-green" type="submit">${esc(form.button)} <span>↗</span></button></form>
         <p class="form-success" id="form-success" role="status">${esc(form.success)}</p><p class="form-error" id="form-error" role="alert">${esc(form.error)}</p>
       </div>
     </div></section>
-    <section class="social-section"><div class="container social-inner"><div><p class="eyebrow">${esc(social.eyebrow)}</p><h2>${esc(social.title)}</h2><p>${esc(social.text)}</p></div><div class="social-links">${social.links.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener" aria-label="${esc(s.name)}">${esc(s.symbol)}</a>`).join("")}</div></div></section>`;
+    <section class="social-section"><div class="container social-inner"><div><p class="eyebrow">${esc(social.eyebrow)}</p><h2>${esc(social.title)}</h2><p>${esc(social.text)}</p></div><div class="social-links">${social.links.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener" aria-label="${esc(s.name)}">${icon(s.icon || s.symbol)}</a>`).join("")}</div></div></section>`;
   }
 
   /* ---------- 6. SLIDERS -------------------------------------------------- */
-
-  // connect the side arrows of a slider
-  function bindArrows(name, move, root = app) {
-    $(`.${name}-prev`, root)?.addEventListener("click", () => move(-1));
-    $(`.${name}-next`, root)?.addEventListener("click", () => move(1));
-  }
 
   /* 6a. Home hero photos */
   function setupHeroSlides() {
     const slides = $$(".hero-slide");
     if (!slides.length) return;
-    let index = 0, timer = null;
+    let index = 0, timer = null, mark;
     const show = n => {
       index = wrap(n, slides.length);
       slides.forEach((s, i) => s.classList.toggle("active", i === index));
       $("#hero-caption").textContent = slides[index].dataset.caption;
-      $("#slide-count").textContent = `${pad(index + 1)} / ${pad(slides.length)}`;
+      mark(index);
     };
-    const restart = () => { clearInterval(timer); timer = every(() => show(index + 1), 5200); };
-    bindArrows("hero", step => { show(index + step); restart(); });
+    const restart = () => { clearInterval(timer); timer = every(() => show(index + 1), seconds("heroSlideSeconds")); };
+    mark = makeDots($(".hero-dots"), slides.length, i => { show(i); restart(); });
+    show(0);
     restart();
   }
 
-  /* 6b. Swipe panes (rows of cards on phones): arrows move one card and loop round */
+  /* 6b. Swipe panes (rows of cards on phones) */
   function setupSwipeRows() {
     $$(".swipe-wrap").forEach(wrapper => {
-      const row = $(".swipe-row", wrapper);
-      bindArrows("swipe", way => {
-        const card = row.firstElementChild;
-        if (!card) return;
-        const step = card.offsetWidth + parseFloat(getComputedStyle(row).columnGap || 0);
+      const row = $(".swipe-row", wrapper), cards = [...row.children];
+      if (!cards.length) return;
+      const centre = card => card.offsetLeft + card.offsetWidth / 2 - cards[0].offsetLeft - cards[0].offsetWidth / 2;
+      const mark = makeDots($(".swipe-dots", wrapper), cards.length, i => row.scrollTo({ left: centre(cards[i]), behavior: prefersReducedMotion() ? "auto" : "smooth" }));
+      const update = () => {
         const end = row.scrollWidth - row.clientWidth;
-        let left = row.scrollLeft + way * step;
-        if (way > 0 && row.scrollLeft >= end - 5) left = 0;
-        if (way < 0 && row.scrollLeft <= 5) left = end;
-        row.scrollTo({ left, behavior: prefersReducedMotion() ? "auto" : "smooth" });
-      }, wrapper);
+        const distance = card => Math.abs(Math.min(centre(card), end) - row.scrollLeft);
+        mark(row.scrollLeft >= end - 5 && end > 0 ? cards.length - 1 : cards.reduce((best, card, i) => distance(card) < distance(cards[best]) ? i : best, 0));
+      };
+      row.addEventListener("scroll", update, { passive: true });
+      update();
     });
   }
 
@@ -285,10 +283,15 @@
   function setupCardFan() {
     const cards = $$(".fan-card");
     if (cards.length < 2) return;
-    let timer = null;
-    const move = step => cards.forEach(c => { c.dataset.pos = wrap(Number(c.dataset.pos) + step, cards.length); });
-    const restart = () => { clearInterval(timer); if (!prefersReducedMotion()) timer = every(() => move(1), 2800); };
-    bindArrows("fan", step => { move(step); restart(); });
+    let timer = null, step = 0, mark;
+    const show = n => {
+      step = wrap(n, cards.length);
+      cards.forEach((card, i) => { card.dataset.pos = wrap(i + step, cards.length); });
+      mark(step);
+    };
+    const restart = () => { clearInterval(timer); if (!prefersReducedMotion()) timer = every(() => show(step + 1), seconds("photoFanSeconds")); };
+    mark = makeDots($(".fan-dots"), cards.length, i => { show(i); restart(); });
+    show(0);
     restart();
   }
 
@@ -302,8 +305,8 @@
       return `<button type="button" class="ring-item" tabindex="-1">${safeImg(p.image, p.alt || p.name)}<span>${esc(p.name)}</span></button>`;
     }).join("");
     return `<div class="product-ring">
-      <div class="ring-frame"><div class="ring-stage" aria-hidden="true">${cards}</div>${sideArrows("ring")}</div>
-      <div class="ring-controls"><button type="button" class="ring-arrow ring-play" aria-label="Pause rotation">❚❚</button></div>
+      <div class="ring-stage" aria-hidden="true">${cards}</div>
+      <div class="ring-controls">${dots("ring")}<button type="button" class="ring-arrow ring-play" aria-label="Pause rotation">❚❚</button></div>
       <div class="ring-choices" role="group" aria-label="Choose a product">${items.map((p, i) => `<button type="button" class="ring-choice" data-choice="${i}">${esc(p.name)}</button>`).join("")}</div>
       <div class="ring-info"><div><h3></h3><strong></strong><p></p></div><a class="button button-green" target="_blank" rel="noopener">${esc(shop.orderButton)} <span>↗</span></a></div></div>`;
   }
@@ -318,6 +321,8 @@
     let angle = 0, target = null, shown = -1, last = 0, holdUntil = 0, hover = false, drag = null, dragged = false;
     let stopped = prefersReducedMotion();
 
+    const mark = makeDots($(".ring-dots", root), items.length, i => choose(i));
+
     // details box under the ring
     const show = i => {
       if (i === shown) return;
@@ -327,6 +332,7 @@
       $("strong", info).textContent = p.price || "";
       $("p", info).textContent = p.description || "";
       $("a", info).href = p.url;
+      mark(i);
       $$(".ring-choice", root).forEach((b, n) => { b.classList.toggle("active", n === i); b.setAttribute("aria-pressed", String(n === i)); });
     };
 
@@ -358,7 +364,7 @@
         angle += (target - angle) * Math.min(dt / 160, 1);
         if (Math.abs(target - angle) < .1) { angle = target; target = null; }
       } else if (!stopped && !hover && !drag && now > holdUntil && !root.contains(document.activeElement?.closest(".ring-choice,.ring-info"))) {
-        angle += dt * .009;
+        angle += dt * DATA.settings.productRingSpeed / 1000;
         show(frontSlot() % items.length);
       }
       draw();
@@ -368,7 +374,6 @@
     // controls
     const setPlay = () => { play.textContent = stopped ? "▶" : "❚❚"; play.setAttribute("aria-label", stopped ? "Start rotation" : "Pause rotation"); };
     play.addEventListener("click", () => { stopped = !stopped; holdUntil = 0; setPlay(); });
-    bindArrows("ring", way => choose(wrap(shown + way, items.length)), root);
     $$(".ring-choice", root).forEach(b => b.addEventListener("click", () => choose(Number(b.dataset.choice))));
     cards.forEach((c, i) => c.addEventListener("click", () => { if (!dragged) turnTo(i); }));
 
@@ -402,14 +407,15 @@
       const n = i % items.length, p = items[n];
       return `<article class="program-slide" style="--card-photo:url('${esc(p.image)}')"><div class="program-info"><span class="index">${esc(programs.label)} / ${pad(n + 1)}</span><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p><span class="program-tag">${esc(p.alt)}</span></div></article>`;
     }).join("");
-    return `<div class="program-slider reveal" aria-roledescription="carousel"><div class="program-stage">${slides}</div>${total > 1 ? sideArrows("program") : ""}</div>`;
+    return `<div class="program-slider reveal" aria-roledescription="carousel"><div class="program-stage">${slides}</div>${dots("program")}</div>`;
   }
 
   function setupProgramSlider() {
     const root = $(".program-slider");
     if (!root) return;
     const slides = $$(".program-slide", root), total = slides.length;
-    let index = 0, timer = null, startX = null, swiped = false, hover = false;
+    const count = DATA.work.programs.items.length;
+    let index = 0, timer = null, startX = null, swiped = false, hover = false, mark;
 
     // offset 0 = middle, -1 / 1 = neighbours, -2 / 2 = outer cards, anything else is hidden
     const offsetOf = i => { const o = wrap(i - index, total); return o > total / 2 ? o - total : o; };
@@ -422,14 +428,20 @@
         slide.setAttribute("aria-hidden", String(offset !== 0));
         slide.tabIndex = offset === 0 ? 0 : -1;
       });
+      mark(index % count);
     };
-    const restart = () => { clearInterval(timer); if (total > 1 && !prefersReducedMotion()) timer = every(() => { if (!hover && !root.contains(document.activeElement)) show(index + 1); }, 3500); };
+    const restart = () => { clearInterval(timer); if (total > 1 && !prefersReducedMotion()) timer = every(() => { if (!hover && !root.contains(document.activeElement)) show(index + 1); }, seconds("programSlideSeconds")); };
 
-    bindArrows("program", way => { show(index + way); restart(); }, root);
+    // a dot goes to the nearest copy of that program
+    mark = makeDots($(".program-dots", root), count, n => {
+      const copies = slides.map((_, i) => i).filter(i => i % count === n);
+      show(copies.reduce((a, b) => Math.abs(offsetOf(b)) < Math.abs(offsetOf(a)) ? b : a));
+      restart();
+    });
     // clicking a side card brings it to the middle
     slides.forEach((slide, i) => slide.addEventListener("click", () => { if (!swiped && offsetOf(i) !== 0) { show(i); restart(); } }));
     // swipe on phones
-    root.addEventListener("pointerdown", e => { startX = e.clientX; swiped = false; });
+    root.addEventListener("pointerdown", e => { startX = e.target.closest(".dots") ? null : e.clientX; swiped = false; });
     root.addEventListener("pointerup", e => {
       if (startX !== null && Math.abs(e.clientX - startX) > 40) { swiped = true; show(index + (e.clientX < startX ? 1 : -1)); restart(); }
       startX = null;
@@ -445,17 +457,17 @@
   function setupSuccessStories() {
     const slider = $(".success-slider");
     if (!slider) return;
-    const slides = $$(".success-slide", slider), dots = $$(".success-dot", slider);
+    const slides = $$(".success-slide", slider);
     if (!slides.length) return;
-    let index = 0, timer = null;
+    let index = 0, timer = null, mark;
     const show = n => {
       index = wrap(n, slides.length);
       slides.forEach((el, i) => { el.classList.toggle("is-current", i === index); el.setAttribute("aria-hidden", String(i !== index)); });
-      dots.forEach((el, i) => { el.classList.toggle("active", i === index); el.setAttribute("aria-pressed", String(i === index)); });
+      mark(index);
     };
-    const restart = () => { clearInterval(timer); if (!prefersReducedMotion()) timer = every(() => show(index + 1), 6500); };
-    bindArrows("success", step => { show(index + step); restart(); }, slider);
-    dots.forEach((el, i) => el.addEventListener("click", () => { show(i); restart(); }));
+    const restart = () => { clearInterval(timer); if (!prefersReducedMotion()) timer = every(() => show(index + 1), seconds("storySlideSeconds")); };
+    mark = makeDots($(".success-dots", slider), slides.length, i => { show(i); restart(); });
+    show(0);
     ["mouseenter", "focusin"].forEach(name => slider.addEventListener(name, () => clearInterval(timer)));
     ["mouseleave", "focusout"].forEach(name => slider.addEventListener(name, restart));
     restart();
@@ -503,7 +515,7 @@
   }
 
   // clicking a card never opens anything: it pops, its icon spins and its colour changes
-  const CARDS = ".pillar,.program-slide,.event-card,.partner-card,.success-slide,.contact-detail,.donation-mini,.donation-item,.stat,.activity-list>div,.fan-card,.ring-item,.ring-info";
+  const CARDS = ".pillar,.program-slide,.event-card,.partner-card,.success-slide,.contact-detail,.channel-card,.stat,.activity-list>div,.fan-card,.ring-item,.ring-info";
 
   const CONTROLS = "a,button,input,select,textarea,label,[data-no-card]";
   const isInnerControl = (target, card) => { const control = target.closest(CONTROLS); return control && control !== card && card.contains(control); };
@@ -576,8 +588,7 @@
 
     // menu
     $$(".header nav a[data-page]").forEach(a => a.classList.toggle("active", a.dataset.page === page));
-    $("#main-nav").classList.remove("open");
-    $("#menu-toggle").setAttribute("aria-expanded", "false");
+    window.ML.menu.close();
     window.scrollTo({ top: 0, behavior: "smooth" });
 
     // page features
@@ -592,21 +603,20 @@
     setupSuccessStories();
     setupCounters();
     setupForm();
+    window.ML.game.setup();
   }
 
   // listeners that are added once for the whole site
   function bindGlobal() {
-    $("#menu-toggle").addEventListener("click", () => {
-      const open = $("#main-nav").classList.toggle("open");
-      $("#menu-toggle").setAttribute("aria-expanded", String(open));
-    });
+    window.ML.menu.setup();
     document.addEventListener("click", e => {
-      if (e.target.closest(".donate-trigger")) openModal();
-      else if (e.target.closest("[data-close-modal]")) closeModal();
-      else handleCardClick(e);
+      const donate = e.target.closest(".donate-trigger");
+      if (donate) window.ML.donate.open({ purpose: donate.closest(".event-card")?.querySelector("h3")?.textContent });
+      else if (e.target.closest("[data-close-modal]")) window.ML.donate.close();
+      else if (!e.target.closest(".modal,.radial-menu,.smile-game")) handleCardClick(e);
     });
     document.addEventListener("keydown", e => {
-      if (e.key === "Escape") closeModal();
+      if (e.key === "Escape") { window.ML.donate.close(); window.ML.menu.close(); }
       if ((e.key === "Enter" || e.key === " ") && e.target.matches?.(CARDS) && !e.target.matches("button")) {
         e.preventDefault();
         animateCard(e.target);
@@ -633,6 +643,9 @@
       console.error(error);
     }
   }
+
+  // tools shared with donate.js, game.js and menu.js
+  Object.assign(window.ML, { $, $$, esc, icon, data: () => DATA, page: currentPage, reducedMotion: prefersReducedMotion });
 
   document.addEventListener("DOMContentLoaded", init);
 })();

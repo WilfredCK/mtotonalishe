@@ -54,20 +54,20 @@
   border-radius: 50%;
   border: 1px solid rgba(18,63,50,.25);
   background: #fff;
-  color: #123f32;
+  color: var(--green);
 }
-.ring-arrow:hover { background: #123f32; color: #fff; }
+.ring-arrow:hover { background: var(--green); color: #fff; }
 .ring-choices { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 22px 0; }
 .ring-choice {
   padding: 10px 18px;
   border-radius: 30px;
-  border: 1px solid #123f32;
+  border: 1px solid var(--green);
   background: transparent;
-  color: #123f32;
+  color: var(--green);
   font-size: 12px;
   font-weight: 600;
 }
-.ring-choice.active { background: #123f32; color: #fff; }
+.ring-choice.active { background: var(--green); color: #fff; }
 
 /* ---------- 4. Product details box ---------- */
 .ring-info {
@@ -85,7 +85,7 @@
   background: linear-gradient(145deg,rgba(255,255,255,.85),rgba(224,238,224,.7));
   box-shadow: 0 18px 40px rgba(18,63,50,.1);
 }
-.ring-info h3 { margin: 0; color: #123f32; font-size: 20px; }
+.ring-info h3 { margin: 0; color: var(--green); font-size: 20px; }
 .ring-info strong { color: #e0751f; }
 .ring-info p { margin: 6px 0 0; font-size: 13px; color: #4d6055; }
 .ring-info .button { white-space: nowrap; }

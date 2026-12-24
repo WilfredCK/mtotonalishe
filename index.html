@@ -18,7 +18,13 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="products.css">
   <link rel="stylesheet" href="features.css">
+  <link rel="stylesheet" href="menu.css">
+  <link rel="stylesheet" href="donate.css">
+  <link rel="stylesheet" href="theme.css">
   <script src="script.js" defer></script>
+  <script src="menu.js" defer></script>
+  <script src="donate.js" defer></script>
+  <script src="game.js" defer></script>
 </head>
 
 <body>
@@ -55,14 +61,12 @@
   <!-- ===== 6. Floating WhatsApp button ===== -->
   <a class="whatsapp-float" id="whatsapp-float" href="#" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.2A12.6 12.6 0 0 0 5.2 22.3L3.5 28.5l6.4-1.7A12.7 12.7 0 1 0 16 3.2Zm0 22.9a10.2 10.2 0 0 1-5.2-1.4l-.4-.2-3.8 1 1-3.7-.2-.4A10.2 10.2 0 1 1 16 26.1Zm5.6-7.6c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.3 8.3 0 0 1-2.5-1.5 9.4 9.4 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.6l.5-.6.3-.5c.1-.2 0-.4 0-.6l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.2-1.2 2.8 1.2 3.2 1.4 3.4 2.4 3.7 5.8 5.1c.8.3 1.4.5 1.9.6.8.2 1.5.2 2 .1.6-.1 1.8-.7 2.1-1.4s.3-1.3.2-1.4-.2-.2-.5-.4Z"/></svg></a>
 
-  <!-- ===== 7. Donation popup ===== -->
+  <!-- ===== 7. Donation / payment popup (filled by donate.js) ===== -->
   <div class="modal" id="donation-modal" aria-hidden="true">
     <div class="modal-backdrop" data-close-modal></div>
     <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="donation-title">
-      <button class="modal-close" data-close-modal aria-label="Close donation details">×</button>
-      <p class="eyebrow"></p><h2 id="donation-title"></h2><p id="donation-intro"></p>
-      <div id="donation-list" class="donation-list"></div>
-      <a id="donation-whatsapp" class="button button-orange" href="#" target="_blank" rel="noopener"></a>
+      <button class="modal-close" data-close-modal aria-label="Close">×</button>
+      <div id="donation-body"></div>
     </section>
   </div>
 </body>

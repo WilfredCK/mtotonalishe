@@ -1,0 +1,44 @@
+/* ==========================================================================
+   MTOTO & LISHE - COLOURS
+   Change a value after the colon, save, and refresh the page.
+   This file is loaded last, so it wins over the other stylesheets.
+   ========================================================================== */
+:root {
+  /* ---------- 1. Main brand colours ---------- */
+  --green: #123f32;            /* dark green: headings, buttons, footer accents */
+  --green2: #1d5b45;           /* lighter green */
+  --orange: #f18a38;           /* buttons and highlights */
+
+  /* ---------- 2. Slider dots ---------- */
+  --dot-color: #9aad9e;
+  --dot-active-color: #c5844a;
+  --dot-size: 12px;
+  --dot-active-width: 42px;
+
+  /* ---------- 3. Glow around the past program cards ---------- */
+  --glow-border: #8ff0b0;
+  --glow-near: #4fd684;
+  --glow-far: rgba(63,190,110,.65);
+
+  /* ---------- 4. Contact and donation icons ---------- */
+  --icon-background: #f18a38;
+
+  /* ---------- 5. Round menu ---------- */
+  --menu-glass: rgba(18,63,50,.58);
+  --menu-item: rgba(255,255,255,.2);
+  --menu-text: #ffffff;
+
+  /* ---------- 6. Smile game doll ---------- */
+  --doll-skin: #a96f4c;
+  --doll-hair: #2b1a12;
+  --doll-shirt: #5f8f6b;
+  --doll-shirt-thanks: #f2b632;
+  --doll-tear: #6cc7ff;
+}
+
+/* ---------- Layers: keeps everything scrolling BEHIND the title bar ---------- */
+.header { z-index: 500; }
+.ring-stage, .program-stage, .card-fan, .success-stage, .swipe-row, main { isolation: isolate; }
+.radial-menu { z-index: 800; }
+.modal { z-index: 900; }
+.reading-progress { z-index: 1000; }

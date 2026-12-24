@@ -1275,7 +1275,7 @@ button {
   display: flex;
   align-items: center;
   gap: 9px;
-  color: #123f32;
+  color: var(--green);
   font-size: 24px;
   letter-spacing: -.035em;
   margin: 21px 0 13px;
@@ -1996,7 +1996,7 @@ button {
   min-height: 390px;
   overflow: hidden;
   border-radius: 25px;
-  background: #123f32;
+  background: var(--green);
   box-shadow: 0 24px 55px rgba(13,51,37,.18);
 }
 
@@ -2123,14 +2123,14 @@ button {
   border: 1px solid rgba(18,63,50,.25);
   border-radius: 50%;
   background: linear-gradient(145deg,#fff,#e4ede3);
-  color: #123f32;
+  color: var(--green);
   font-size: 20px;
   transition: .25s;
 }
 
 .success-prev:hover,
 .success-next:hover {
-  background: #123f32;
+  background: var(--green);
   color: #fff;
   transform: scale(1.08);
 }
@@ -2327,7 +2327,7 @@ button {
 
 .partner-copy h3 {
   font-size: 20px;
-  color: #123f32;
+  color: var(--green);
   margin: 10px 0 8px;
   text-transform: capitalize;
 }
@@ -2589,7 +2589,7 @@ button {
   background: var(--green);
   padding: 65px 0;
   color: white;
-  background-color: #123f32;
+  background-color: var(--green);
   background-repeat: no-repeat, no-repeat, repeat, no-repeat;
   background-blend-mode: normal;
   background-image: radial-gradient(ellipse at 12% 15%,rgba(255,255,255,.12),transparent 32%),
@@ -3187,7 +3187,7 @@ button {
 
 .pillar-grid .pillar {
   --glass: .80;
-  outline: 2px solid #123f32;
+  outline: 2px solid var(--green);
   border: 0;
   background: linear-gradient(112deg,rgba(5,43,31,.90),rgba(12,66,47,.80) 54%,rgba(7,43,32,.84));
   -webkit-backdrop-filter: blur(14px);

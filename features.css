@@ -1,6 +1,6 @@
 /* ==========================================================================
    MTOTO & LISHE - INTERACTIVE FEATURES
-     1. Side arrows on every slider
+     1. Slider dots
      2. Past programs looping slider
      3. Funding progress bar (upcoming programs)
      4. Card click animation and colour change
@@ -8,45 +8,22 @@
      6. Swipe panes for card rows on phones
    ========================================================================== */
 
-/* ---------- 1. SIDE ARROWS ---------- */
-.side-arrow {
-  position: absolute;
-  top: 50%;
-  translate: 0 -50%;
-  z-index: 120;
-  width: 46px;
-  height: 46px;
-  display: grid;
-  place-items: center;
-  padding: 0 0 4px;
-  border: 1px solid rgba(255,255,255,.6);
-  border-radius: 50%;
-  background: rgba(12,61,43,.82);
-  color: #fff;
-  font-size: 30px;
-  line-height: 1;
-  box-shadow: 0 8px 22px rgba(0,0,0,.25);
-  transition: background .25s, scale .25s;
-}
-.side-arrow:hover { background: #f18a38; scale: 1.1; }
-.side-arrow:active { scale: .92; }
-.side-prev { left: 12px; }
-.side-next { right: 12px; }
-.ring-frame, .success-stage { position: relative; }
-.card-fan .side-prev { left: 0; }
-.card-fan .side-next { right: 0; }
-.ring-frame .side-arrow { top: 60%; }
-
-/* home banner: keep the arrows clear of the headline */
-.home-hero .side-arrow { width: 40px; height: 40px; }
-.home-hero .side-prev { left: 4px; }
-.home-hero .side-next { right: 4px; }
-.home-hero .hero-vertical { white-space: nowrap; top: auto; bottom: 0; }
-@media (max-width: 1279px) {
-  .home-hero .side-arrow { top: auto; bottom: 16px; translate: none; }
-}
+/* ---------- 1. SLIDER DOTS (colours in theme.css) ---------- */
+.dots { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 3px; margin-top: 14px; }
+.dot { width: 25px; height: 28px; padding: 0; border: 0; background: none; display: grid; place-items: center; cursor: pointer; }
+.dot::before { content: ""; width: var(--dot-size); height: var(--dot-size); border-radius: 20px; background: var(--dot-color); transition: width .3s, background .3s; }
+.dot.active { width: 53px; }
+.dot.active::before { width: var(--dot-active-width); background: var(--dot-active-color); }
+.hero-dots { position: relative; z-index: 5; justify-content: flex-end; max-width: 330px; margin-left: auto; }
+.program-dots { position: relative; z-index: 10; margin: 0; padding-bottom: 14px; }
+.ring-dots { margin: 0; }
+.ring-controls { align-items: center; }
+.swipe-wrap > .swipe-dots { display: none; }
 @media (max-width: 700px) {
-  .success-story-content { padding-left: 52px; padding-right: 52px; }
+  .dot { width: 20px; }
+  .dot.active { width: 42px; }
+  .dot.active::before { width: 34px; }
+  .hero-dots { justify-content: flex-start; margin-left: 0; }
 }
 
 /* ---------- 2. PAST PROGRAMS SLIDER ---------- */
@@ -70,10 +47,10 @@
   display: flex;
   align-items: flex-end;
   overflow: hidden;
-  border: 1px solid #7fdcf0;
+  border: 1px solid var(--glow-border);
   border-radius: 10px;
   background: #062525 var(--card-photo) center / cover no-repeat;
-  box-shadow: 0 0 10px #67d3ea, 0 0 34px rgba(83,190,215,.65);
+  box-shadow: 0 0 10px var(--glow-near), 0 0 34px var(--glow-far);
   transform: translate(-50%,-50%) translateX(var(--x)) scale(var(--size));
   transition: transform .7s cubic-bezier(.25,.75,.25,1), opacity .7s, box-shadow .4s, border-color .4s;
   cursor: pointer;
@@ -125,33 +102,30 @@
   .program-slide[data-offset="2"]  { --x: 155px; }
   .program-info { padding: 18px; }
   .program-info h3 { font-size: 18px; }
-  .side-arrow { width: 38px; height: 38px; font-size: 24px; }
-  .side-prev { left: 6px; }
-  .side-next { right: 6px; }
 }
 
 /* ---------- 3. FUNDING PROGRESS BAR ---------- */
 .event-card { display: flex; flex-direction: column; align-items: stretch; }
 .event-card .date { align-self: flex-start; }
 .fund { margin-top: auto; padding-top: 14px; }
-.fund-percent { display: block; margin-bottom: 7px; font-size: 13px; color: #123f32; }
+.fund-percent { display: block; margin-bottom: 7px; font-size: 13px; color: var(--green); }
 .fund-bar { height: 12px; overflow: hidden; border-radius: 20px; background: #dfe8dd; }
 .fund-bar span {
   display: block;
   width: var(--fill);
   height: 100%;
   border-radius: 20px;
-  background: linear-gradient(90deg,#f18a38,#e8c27b,#3f9a64);
+  background: linear-gradient(90deg,var(--orange),#e8c27b,#3f9a64);
 }
 .event-card.visible .fund-bar span { animation: fill-bar 1.4s ease-out; }
 @keyframes fill-bar { from { width: 0; } }
 .fund-ends { display: flex; justify-content: space-between; gap: 12px; margin-top: 8px; font-size: 10px; color: #6e7972; }
-.fund-ends b { display: block; font-size: 13px; color: #123f32; }
+.fund-ends b { display: block; font-size: 13px; color: var(--green); }
 .fund-ends span:last-child { text-align: right; }
 .contribute { align-self: stretch; margin-top: 16px; cursor: pointer; }
 
 /* ---------- 4. CARD CLICK ANIMATION ---------- */
-.stat, .contact-detail, .donation-mini, .donation-item, .activity-list > div, .fan-card, .ring-info, .success-slide { cursor: pointer; }
+.stat, .contact-detail, .channel-card, .activity-list > div, .fan-card, .ring-info, .success-slide { cursor: pointer; }
 
 /* pop and tilt (uses scale/rotate so it does not disturb card positions) */
 .card-pop { animation: card-pop .65s cubic-bezier(.3,1.4,.5,1); }
@@ -163,11 +137,13 @@
 /* icons spin and pop */
 .card-pop .pillar-icon,
 .card-pop .success-story-mark,
+.card-pop .icon-badge,
 .card-pop .partner-number,
 .card-pop .partner-link-label b,
 .card-pop .date,
 .card-pop .index,
 .card-pop > b { animation: icon-spin .8s ease; }
+.card-pop .icon-badge,
 .card-pop .partner-number, .card-pop .index { display: inline-block; }
 @keyframes icon-spin {
   50% { scale: 1.35; }
@@ -175,59 +151,59 @@
 }
 
 /* colour change - product details box turns warm peach */
-.ring-info.is-coloured { background: linear-gradient(145deg,#fff3e0,#ffd3a1) !important; border-color: #f18a38 !important; }
+.ring-info.is-coloured { background: linear-gradient(145deg,#fff3e0,#ffd3a1) !important; border-color: var(--orange) !important; }
 /* dark cards turn deep orange */
 .pillar-grid .pillar.is-coloured { background: linear-gradient(145deg,#a8501a,#6f300b); }
 /* photo cards get an orange frame or tint */
 .program-slide.is-coloured { border-color: #ffb066; box-shadow: 0 0 10px #ff9d45, 0 0 34px rgba(241,138,56,.7); }
 .program-slide.is-coloured::after { background: linear-gradient(0deg,rgba(105,42,4,.95),rgba(190,90,25,.45) 60%,rgba(241,138,56,.15)); }
 .success-slide.is-coloured::after { background: linear-gradient(90deg,rgba(105,42,4,.92),rgba(160,72,18,.7) 55%,rgba(241,138,56,.3)); }
-.fan-card.is-coloured { background: #f18a38; }
-.ring-item.is-coloured { border-color: #f18a38; }
+.fan-card.is-coloured { background: var(--orange); }
+.ring-item.is-coloured { border-color: var(--orange); }
 /* numbers, lists and icons */
 .stat.is-coloured strong { color: #e0751f; }
 .impact-block .stat.is-coloured strong { color: #ffd08f; }
-.activity-list > div.is-coloured b { background: #f18a38; color: #fff !important; }
+.activity-list > div.is-coloured b { background: var(--orange); color: #fff !important; }
 .activity-list > div.is-coloured span { color: #ffd09a !important; }
 .pillar.is-coloured .pillar-icon { filter: hue-rotate(140deg) saturate(1.3); }
-.success-slide.is-coloured .success-story-mark { background: #f18a38; }
+.success-slide.is-coloured .success-story-mark { background: var(--orange); }
 .success-slide.is-coloured .success-story-mark span { color: #fff; }
 
 /* ---------- 5. DARK GREEN CARDS ----------
    Before a click: dark green with white and orange text.
    After a click (.is-coloured): warm peach with dark text.
    To change the colours, edit only the two lists of variables below. */
-.event-card, .partner-card, .contact-detail, .donation-mini, .donation-item {
-  --card-bg: radial-gradient(ellipse at 90% 0%,rgba(241,138,56,.24),transparent 45%), linear-gradient(145deg,#1f6349 0%,#123f32 48%,#08261d 100%);
+.event-card, .partner-card, .contact-detail, .channel-card {
+  --card-bg: radial-gradient(ellipse at 90% 0%,rgba(241,138,56,.24),transparent 45%), linear-gradient(145deg,#1f6349 0%,var(--green) 48%,#08261d 100%);
   --card-border: rgba(255,255,255,.18);
   --card-title: #fff;
   --card-text: #e3eee6;
   --card-accent: #ffb566;
   --card-track: rgba(255,255,255,.18);
 }
-.event-card.is-coloured, .partner-card.is-coloured, .contact-detail.is-coloured, .donation-mini.is-coloured, .donation-item.is-coloured {
+.event-card.is-coloured, .partner-card.is-coloured, .contact-detail.is-coloured, .channel-card.is-coloured {
   --card-bg: linear-gradient(145deg,#fff3e0,#ffd3a1);
-  --card-border: #f18a38;
-  --card-title: #123f32;
+  --card-border: var(--orange);
+  --card-title: var(--green);
   --card-text: #3d4f45;
   --card-accent: #9c3f08;
   --card-track: rgba(18,63,50,.15);
 }
 /* background and outline (also while hovering) */
 .event-grid .event-card, .partner-grid .partner-card,
-.contact-details .contact-detail, .contact-copy .donation-mini, .donation-list .donation-item {
+.contact-details .contact-detail, .channel-grid .channel-card {
   background: var(--card-bg) !important;
   border: 1px solid var(--card-border) !important;
   transition: transform .3s, box-shadow .3s, border-color .3s, filter .3s;
 }
-.event-grid .event-card:hover, .partner-grid .partner-card:hover, .contact-details .contact-detail:hover { border-color: #f18a38 !important; }
+.event-grid .event-card:hover, .partner-grid .partner-card:hover, .contact-details .contact-detail:hover { border-color: var(--orange) !important; }
 
 /* upcoming programs */
 .event-grid .event-card h3, .event-grid .fund-percent, .event-grid .fund-ends b { color: var(--card-title); }
 .event-grid .event-card p, .event-grid .fund-ends { color: var(--card-text); }
-.event-grid .event-card .date { background: #f18a38; color: #fff; }
+.event-grid .event-card .date { background: var(--orange); color: #fff; }
 .event-grid .fund-bar { background: var(--card-track); }
-.event-grid .fund-bar span { background: linear-gradient(90deg,#f18a38,#ffd08f); }
+.event-grid .fund-bar span { background: linear-gradient(90deg,var(--orange),#ffd08f); }
 
 /* partners (logos stay on a white plate so they remain visible) */
 .partner-grid .partner-image { margin: 14px 14px 0; border-radius: 14px; background: #fffdf8; }
@@ -236,24 +212,32 @@
 .partner-grid .partner-number, .partner-grid .partner-link-label b { color: var(--card-accent); }
 .partner-grid .partner-link-label { color: var(--card-title); border-top-color: var(--card-border); }
 
-/* contact details and donation channels */
-.contact-details .contact-detail b, .contact-copy .donation-mini p b, .donation-list .donation-item b { color: var(--card-accent); }
-.contact-details .contact-detail span, .contact-copy .donation-mini p { color: var(--card-text); }
-.contact-copy .donation-mini h3 { color: var(--card-title); }
-.donation-list .donation-item { color: var(--card-text); border-radius: 10px; }
+/* contact details and donation channels (icon on the left) */
+.contact-details .contact-detail, .channel-grid .channel-card { display: flex; align-items: center; gap: 14px; }
+.contact-details .contact-detail > div, .channel-card > div { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; overflow-wrap: anywhere; }
+.contact-details .contact-detail b, .channel-card b { color: var(--card-accent); }
+.contact-details .contact-detail span, .channel-card span { color: var(--card-text); }
+
+.channel-section { padding: 70px 0 60px; }
+.channel-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.channel-card { padding: 18px; border-radius: 18px; cursor: pointer; }
+.channel-donate { margin-top: 28px; cursor: pointer; }
+@media (min-width: 701px) and (max-width: 950px) { .channel-grid { grid-template-columns: repeat(2, 1fr); } }
+
+/* icons: round badge behind every contact and channel icon */
+.icon-badge { flex: 0 0 auto; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: var(--icon-background); color: #fff !important; font-size: 18px; }
+.icon-badge img { width: 24px; height: 24px; object-fit: contain; }
+.social-links .icon-badge { width: 100%; height: 100%; background: none; }
 
 /* optional buttons inside cards (see data.json) */
 .card-button { cursor: pointer; }
-.contact-detail .card-button { grid-column: 2; justify-self: start; padding: 9px 16px; }
-.donation-mini .card-button, .partner-copy .card-button { margin-top: 14px; }
+.contact-detail .card-button { margin-top: 8px; padding: 9px 16px; }
+.partner-copy .card-button { margin-top: 14px; }
 
 /* ---------- 6. SWIPE PANES ---------- */
 .swipe-wrap { position: relative; }
-.swipe-wrap > .side-arrow { display: none; }
 @media (max-width: 700px) {
-  .swipe-wrap > .side-arrow { display: grid; }
-  .swipe-wrap > .swipe-prev { left: -10px; }
-  .swipe-wrap > .swipe-next { right: -10px; }
+  .swipe-wrap > .swipe-dots { display: flex; margin-top: -10px; }
   .swipe-wrap > .swipe-row {
     display: flex;
     gap: 14px;
