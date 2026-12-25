@@ -482,38 +482,13 @@ button {
     linear-gradient(130deg,#f3f3eb,#e2ebe2);
 }
 
-.intro-grid {
-  display: grid;
-  grid-template-columns: .75fr 1.25fr;
-  gap: 9%;
-  align-items: start;
-}
-
-.intro-aside {
-  padding-top: 10px;
-}
-
-.intro-aside .number {
-  font-size: 11px;
-  color: var(--orange);
-  font-weight: 700;
-  letter-spacing: .2em;
-}
-
-.intro-aside p {
-  font-size: 12px;
-  color: var(--muted);
-  max-width: 230px;
-  margin-top: 24px;
-}
-
 .intro-main h2 {
-  font-size: clamp(34px,4.6vw,59px);
-  line-height: 1.18;
-  letter-spacing: -.06em;
+  font-size: clamp(36px,6vw,88px); /* headline size */
+  line-height: 1.12;
+  letter-spacing: -.055em;
   color: var(--green);
   font-weight: 500;
-  margin: 0 0 22px;
+  margin: 0 0 30px;
 }
 
 .intro-main h2 em {
@@ -523,10 +498,19 @@ button {
 }
 
 .intro-main>p {
-  max-width: 700px;
   color: var(--muted);
-  font-size: 14px;
-  margin: 0 0 28px;
+  font-size: clamp(15px,1.5vw,21px); /* paragraph size */
+  line-height: 1.8;
+  margin: 0 0 32px;
+}
+
+/* The numbers under the home introduction */
+.intro-main .stat strong {
+  font-size: clamp(30px,4vw,56px);
+}
+
+.intro-main .stat span {
+  font-size: clamp(9px,1vw,13px);
 }
 
 .image-band {
@@ -775,10 +759,6 @@ button {
   .hero-grid {
     grid-template-columns: 1fr;
   }
-  .intro-grid {
-    grid-template-columns: 1fr;
-    gap: 22px;
-  }
   .hero-copy {
     padding: 0;
   }
@@ -801,11 +781,8 @@ button {
   .products-section {
     padding: 70px 0;
   }
-  .intro-aside p {
-    margin-top: 8px;
-  }
   .intro-main h2 {
-    font-size: 38px;
+    font-size: 40px;
   }
   .image-band {
     grid-template-columns: 1fr;

@@ -55,7 +55,7 @@
   };
 
   /* ---------- 3. SHARED PIECES -------------------------------------------- */
-  const donateButton = () => `<button class="button button-orange donate-trigger" type="button">${esc(DATA.donation.supportButton)} <span> </span></button>`;
+  const donateButton = () => `<button class="button button-orange donate-trigger" type="button">${esc(DATA.donation.supportButton)} <span></span></button>`;
 
   const heading = (eyebrow, title, intro = "") =>
     `<div class="section-heading reveal"><div><p class="section-kicker">${esc(eyebrow)}</p><h2>${esc(title)}</h2></div>${intro ? `<p>${esc(intro)}</p>` : ""}</div>`;
@@ -79,9 +79,9 @@
   function cardButton(button) {
     if (!button?.text || !button.link) return "";
     const style = "button button-orange card-button";
-    if (button.link === "donate") return `<button type="button" class="${style} donate-trigger">${esc(button.text)} <span> </span></button>`;
+    if (button.link === "donate") return `<button type="button" class="${style} donate-trigger">${esc(button.text)} <span></span></button>`;
     const newTab = /^https?:/i.test(button.link) ? ' target="_blank" rel="noopener"' : "";
-    return `<a class="${style}" href="${esc(button.link)}"${newTab}>${esc(button.text)} <span> </span></a>`;
+    return `<a class="${style}" href="${esc(button.link)}"${newTab}>${esc(button.text)} <span></span></a>`;
   }
 
   // a row of cards: side by side on wide screens, a swipeable pane on phones
@@ -104,14 +104,14 @@
     $(".brand small").textContent = site.tagline;
 
     $$("#main-nav a[data-page]").forEach(link => { link.textContent = header[link.dataset.page]; });
-    $(".nav-give").innerHTML = `${esc(header.supportButton)} <span> </span>`;
+    $(".nav-give").innerHTML = `${esc(header.supportButton)} <span></span>`;
 
     $(".footer-brand").innerHTML = `${brand}<span>${esc(site.tagline)}</span>`;
     $("#footer-copy").textContent = footer.text;
     $('.footer-links a[href="#about"]').textContent = footer.storyLink;
     $('.footer-links a[href="#work"]').textContent = footer.impactLink;
     $('.footer-links a[href="#contact"]').textContent = footer.involvedLink;
-    $(".footer-links .text-button").textContent = `${footer.donateLink}  `;
+    $(".footer-links .text-button").textContent = `${footer.donateLink} `;
     $("#copyright").textContent = `© ${new Date().getFullYear()} ${site.pageTitle.split("—")[0].trim()}`;
     $("#footer-line").textContent = footer.bottomLine;
     $("#whatsapp-float").href = site.donationWhatsapp;
@@ -139,18 +139,17 @@
       <div class="hero-background-slides" aria-hidden="true">${hero.slides.map((s, i) => `<div class="hero-slide ${i === 0 ? "active" : ""}" data-caption="${esc(s.caption)}">${safeImg(s.image, s.caption)}</div>`).join("")}</div>
       <div class="hero-shade"></div>
       <div class="container hero-grid">
-        <div class="hero-copy reveal"><p class="eyebrow">${esc(hero.eyebrow)}</p><h1>${esc(hero.title)} <em>${esc(hero.titleHighlight)}</em></h1><p>${esc(hero.lead)}</p><div class="hero-actions">${donateButton()}<a class="button button-outline" href="#work">${esc(hero.exploreButton)} <span> </span></a></div></div>
+        <div class="hero-copy reveal"><p class="eyebrow">${esc(hero.eyebrow)}</p><h1>${esc(hero.title)} <em>${esc(hero.titleHighlight)}</em></h1><p>${esc(hero.lead)}</p><div class="hero-actions">${donateButton()}<a class="button button-outline" href="#work">${esc(hero.exploreButton)} <span></span></a></div></div>
         <div class="hero-visual hero-controls reveal"><span class="hero-caption" id="hero-caption">${esc(hero.slides[0]?.caption)}</span><span class="hero-vertical">${esc(hero.sideText)}</span>${dots("hero")}</div>
       </div>
     </section>
     <div class="ticker"><div class="ticker-track">${words}</div></div>
-    <section class="intro-section"><div class="container intro-grid">
-      <aside class="intro-aside reveal"><span class="number">${esc(purpose.label)}</span><p>${esc(purpose.note)}</p></aside>
-      <div class="intro-main reveal"><h2>${esc(purpose.title)} <em>${esc(purpose.titleHighlight)}</em></h2><p>${esc(purpose.text)}</p><a class="button button-outline" href="#about">${esc(purpose.button)} <span> </span></a><div class="stats-strip">${stats(purpose.stats)}</div></div>
+    <section class="intro-section"><div class="container">
+      <div class="intro-main reveal"><h2>${esc(purpose.title)} <em>${esc(purpose.titleHighlight)}</em></h2><p>${esc(purpose.text)}</p><a class="button button-outline" href="#about">${esc(purpose.button)} <span></span></a><div class="stats-strip">${stats(purpose.stats)}</div></div>
     </div></section>
     <section class="image-band image-background" style="--section-photo:url('${esc(community.backgroundImage)}')">
       <div class="image-band-photo" aria-hidden="true"></div>
-      <div class="image-band-copy reveal"><p class="section-kicker">${esc(community.eyebrow)}</p><h2>${esc(community.title)}</h2><p>${esc(community.text)}</p><a class="button button-green" href="${esc(community.link)}" target="_blank" rel="noopener">${esc(community.button)} <span> </span></a></div>
+      <div class="image-band-copy reveal"><p class="section-kicker">${esc(community.eyebrow)}</p><h2>${esc(community.title)}</h2><p>${esc(community.text)}</p><a class="button button-green" href="${esc(community.link)}" target="_blank" rel="noopener">${esc(community.button)} <span></span></a></div>
     </section>
     <section class="products-section"><div class="container">${heading(shop.eyebrow, shop.title, shop.text)}${window.ML.shop.html(shop)}</div></section>
     <section class="container join-panel reveal"><div><p class="eyebrow">${esc(joinPanel.eyebrow)}</p><h2>${esc(joinPanel.titleLine1)}<br>${esc(joinPanel.titleLine2)}</h2><p>${esc(joinPanel.text)}</p></div>${donateButton()}</section>
@@ -168,7 +167,7 @@
       <div class="container page-hero-grid"><div class="reveal"><p class="eyebrow">${esc(hero.eyebrow)}</p><h1>${esc(hero.titleStart)} <em>${esc(hero.titleHighlight)}</em> ${esc(hero.titleEnd)}</h1><p>${esc(hero.text)}</p><span class="image-caption">${esc(hero.caption)}</span></div></div>
     </section>
     <section class="who-section"><div class="container who-grid">
-      <div class="who-copy reveal"><p class="section-kicker">${esc(who.eyebrow)}</p><h2>${esc(who.title)}</h2><p>${esc(who.text)}</p><a href="#work" class="button who-button">${esc(who.button)} <span> </span></a></div>
+      <div class="who-copy reveal"><p class="section-kicker">${esc(who.eyebrow)}</p><h2>${esc(who.title)}</h2><p>${esc(who.text)}</p><a href="#work" class="button who-button">${esc(who.button)} <span></span></a></div>
       <div class="fan-column"><div class="card-fan reveal">${who.fanImages.slice(0, 4).map((c, i) => `<figure class="fan-card" data-pos="${i}">${safeImg(c.image, c.alt)}</figure>`).join("")}</div>${dots("fan")}</div>
     </div>${window.ML.sections.team(who.team)}</section>
     <section class="pillar-section" data-photo="${esc(foundation.backgroundImage)}"><div class="container">${heading(foundation.eyebrow, foundation.title, foundation.intro)}${swipeRow("pillar-grid", foundation.pillars.map(pillar).join(""))}</div></section>
@@ -188,8 +187,8 @@
     const percent = needed ? Math.round(amount(event.collected) / needed * 100) : 0;
     const currency = String(event.needed).match(/^[^0-9]*/)[0];
     const button = event.contributeLink
-      ? `<a class="button button-orange contribute" href="${esc(event.contributeLink)}" target="_blank" rel="noopener">${esc(labels.contributeButton)} <span> </span></a>`
-      : `<button type="button" class="button button-orange contribute donate-trigger">${esc(labels.contributeButton)} <span> </span></button>`;
+      ? `<a class="button button-orange contribute" href="${esc(event.contributeLink)}" target="_blank" rel="noopener">${esc(labels.contributeButton)} <span></span></a>`
+      : `<button type="button" class="button button-orange contribute donate-trigger">${esc(labels.contributeButton)} <span></span></button>`;
 
     return `<article class="event-card reveal">
       <span class="date">${esc(event.date)}</span><h3>${esc(event.title)}</h3><p>${esc(event.text)}</p>
@@ -219,7 +218,7 @@
     <section class="story-section-work"><div class="container">${heading(stories.eyebrow, stories.title, stories.intro)}
       <div class="success-slider" aria-roledescription="carousel">
         <div class="success-stage">
-          <div class="success-track">${stories.items.map((s, i) => `<article class="success-slide ${i === 0 ? "is-current" : ""}" aria-hidden="${i !== 0}" style="--story-tone:${tones[i % 3]};--story-photo:url('${esc(s.image)}')"><div class="success-story-content"><span class="success-index">${esc(stories.label)} ${pad(i + 1)}  , ${esc(s.date)}</span><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p><span class="success-signoff">${esc(stories.signoff)}</span></div></article>`).join("")}</div>
+          <div class="success-track">${stories.items.map((s, i) => `<article class="success-slide ${i === 0 ? "is-current" : ""}" aria-hidden="${i !== 0}" style="--story-tone:${tones[i % 3]};--story-photo:url('${esc(s.image)}')"><div class="success-story-content"><span class="success-index">${esc(stories.label)} ${pad(i + 1)} · ${esc(s.date)}</span><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p><span class="success-signoff">${esc(stories.signoff)}</span></div></article>`).join("")}</div>
         </div>
         ${dots("success")}
       </div>
@@ -239,14 +238,14 @@
     <section class="channel-section"><div class="container">
       ${heading(channels.eyebrow, channels.title, channels.text)}
       <div class="channel-grid">${DATA.donation.channels.map(channel).join("")}</div>
-      <button type="button" class="button button-orange donate-trigger channel-donate">${esc(channels.button)} <span> </span></button>
+      <button type="button" class="button button-orange donate-trigger channel-donate">${esc(channels.button)} <span></span></button>
     </div></section>
     <section class="contact-layout"><div class="container contact-grid">
       <div class="contact-copy reveal"><p class="section-kicker">${esc(d.eyebrow)}</p><h1>${esc(d.title)} <em>${esc(d.titleHighlight)}</em></h1><p>${esc(d.intro)}</p>
         <div class="contact-details">${detail(d.emailIcon, d.emailLabel, d.email, d.emailButton)}${detail(d.phoneIcon, d.phoneLabel, d.phone, d.phoneButton)}${detail(d.addressIcon, d.addressLabel, d.address, d.addressButton)}</div>
       </div>
       <div class="form-card reveal">${safeImg(form.image, form.imageAlt)}<h2>${esc(form.title)}</h2><p>${esc(form.intro)}</p>
-        <form id="contact-form" action="${esc(form.formspree)}" method="POST"><div class="form-grid"><input name="name" placeholder="${esc(form.namePlaceholder)}" autocomplete="name" required><input type="email" name="email" placeholder="${esc(form.emailPlaceholder)}" autocomplete="email" required><input class="full" name="subject" placeholder="${esc(form.subjectPlaceholder)}" required></div><textarea name="message" placeholder="${esc(form.messagePlaceholder)}" required></textarea><button class="button button-green" type="submit">${esc(form.button)} <span> </span></button></form>
+        <form id="contact-form" action="${esc(form.formspree)}" method="POST"><div class="form-grid"><input name="name" placeholder="${esc(form.namePlaceholder)}" autocomplete="name" required><input type="email" name="email" placeholder="${esc(form.emailPlaceholder)}" autocomplete="email" required><input class="full" name="subject" placeholder="${esc(form.subjectPlaceholder)}" required></div><textarea name="message" placeholder="${esc(form.messagePlaceholder)}" required></textarea><button class="button button-green" type="submit">${esc(form.button)} <span></span></button></form>
         <p class="form-success" id="form-success" role="status">${esc(form.success)}</p><p class="form-error" id="form-error" role="alert">${esc(form.error)}</p>
       </div>
     </div></section>
@@ -475,7 +474,7 @@
         bad.style.display = "block";
       } finally {
         button.disabled = false;
-        button.innerHTML = `${esc(text.button)} <span> </span>`;
+        button.innerHTML = `${esc(text.button)} <span></span>`;
       }
     });
   }
