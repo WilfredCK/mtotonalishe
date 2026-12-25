@@ -4,10 +4,16 @@
    This file is loaded last, so it wins over the other stylesheets.
    ========================================================================== */
 :root {
+  --header-height: 80px;       /* height of the title bar */
+
   /* ---------- 1. Main brand colours ---------- */
   --green: #123f32;            /* dark green: headings, buttons, footer accents */
   --green2: #1d5b45;           /* lighter green */
   --orange: #f18a38;           /* buttons and highlights */
+
+  /* background of the growing child panel */
+  --growth-bg-start: #d9eedc;
+  --growth-bg-end: #a9d3b6;
 
   /* ---------- 2. Slider dots ---------- */
   --dot-color: #9aad9e;
@@ -42,3 +48,15 @@
 .radial-menu { z-index: 800; }
 .modal { z-index: 900; }
 .reading-progress { z-index: 1000; }
+
+/* ---------- Title bar: always fully visible, same height while scrolling ---------- */
+.header, .header.scrolled { position: fixed; top: 0; left: 0; right: 0; height: var(--header-height); }
+body { padding-top: var(--header-height); }
+html { scroll-padding-top: var(--header-height); }
+.brand img { width: 54px; height: 54px; }
+.reading-progress { top: 0; }
+@media (max-width: 700px) {
+  :root { --header-height: 72px; }
+  .header nav { top: calc(var(--header-height) - 1px); }
+  .brand img { width: 48px; height: 48px; }
+}

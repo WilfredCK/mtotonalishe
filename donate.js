@@ -102,8 +102,13 @@
 
   /* ---------- 6. OPEN AND CLOSE ----------------------------------------- */
   function open(options = {}) {
-    clearTimeout(waiting);
     showForm(options);
+    show();
+  }
+
+  // opens the popup window (also used by the shop checkout)
+  function show() {
+    clearTimeout(waiting);
     const modal = ML.$("#donation-modal");
     modal.classList.add("open");
     modal.setAttribute("aria-hidden", "false");
@@ -119,5 +124,5 @@
     document.body.style.overflow = "";
   }
 
-  ML.donate = { open, close };
+  ML.donate = { open, show, close };
 })();

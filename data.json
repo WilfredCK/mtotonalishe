@@ -6,20 +6,20 @@
     "3. Put new pictures in the images folder (small icons in the icons folder), then write their path here.",
     "4. Keep the commas, brackets and quotation marks. No comma after the LAST item in a list.",
     "5. To add an item, copy a whole { ... } block, paste it after the previous one, and put a comma between them.",
-    "Sections: site | settings | header | footer | donation | home | about | work | contact. Colours are in theme.css."
+    "Sections: site | settings | header | footer | donation | home | about | work | contact. Colours are in theme.css. Logos of partners go in the logos folder."
   ],
   "site": {
     "_help": "SECTION 1 - Name, browser tab title, logo and main WhatsApp link",
     "name": "MTOTO & LISHE",
     "tagline": "WE SAVE SMILES",
     "pageTitle": "Mtoto & Lishe — We Save Smiles",
-    "pageDescription": "Mtoto & Lishe — nourishing children and building healthier futures across Tanzania.",
+    "pageDescription": "Mtoto & Lishe — a youth-led nutrition programme providing morning meals to children in orphanages in Dar es Salaam and the Coast Region, Tanzania.",
     "logo": "images/logo.png",
     "logoAlt": "Mtoto & Lishe logo",
     "brandFirst": "MTOTO",
     "brandJoiner": "&",
     "brandLast": "LISHE",
-    "donationWhatsapp": "https://wa.me/255735123456",
+    "donationWhatsapp": "https://wa.me/255765517052?text=Hello%20Mtoto%20na%20Lishe,%20I%20would%20like%20to%20support%20the%20children",
     "loadingText": "A brighter tomorrow is growing…"
   },
   "settings": {
@@ -31,7 +31,17 @@
     "productRingSpeed": 9,
     "_productRingSpeedHelp": "degrees per second, 0 stops it",
     "menuButtonOnDesktop": false,
-    "_menuHelp": "true = use the round menu on computers too"
+    "_menuHelp": "true = use the round menu on computers too",
+    "partnerCircleSpeed": 8,
+    "_partnerHelp": "degrees per second, clockwise",
+    "partnerNoteSeconds": 4,
+    "typingLettersPerSecond": 45,
+    "typingPauseSeconds": 1,
+    "_typingHelp": "Challenge and Sustainability panels",
+    "growthSeconds": 3,
+    "_growthHelp": "time each age is shown before the child grows",
+    "flourSpinSeconds": 9,
+    "_flourHelp": "one full turn of the flour sack"
   },
   "header": {
     "_help": "SECTION 2 - Top menu",
@@ -51,7 +61,7 @@
   },
   "footer": {
     "_help": "SECTION 3 - Bottom of every page",
-    "text": "Together, we can fight malnutrition and give every child a healthier tomorrow.",
+    "text": "A youth-led programme bringing nutritious morning meals to children in orphanages, starting in Dar es Salaam and the Coast Region.",
     "storyLink": "Our story",
     "impactLink": "Our impact",
     "involvedLink": "Get involved",
@@ -59,44 +69,44 @@
     "bottomLine": "Every child deserves a healthy beginning."
   },
   "donation": {
-    "_help": "SECTION 4 - Donations and the payment popup. 'type' is mobile or bank. 'icon' is a picture path or an https link. CHECK THE NUMBERS: people send money to them.",
+    "_help": "SECTION 4 - Donations and the payment popup. 'type' is mobile or bank. 'icon' is a picture path or an https link. CHECK THE NUMBERS: people send money to them. Replace 'Number coming soon' with your official numbers.",
     "eyebrow": "YOUR KINDNESS MATTERS",
     "title": "Put care into action.",
     "intro": "Choose a payment channel and the amount you want to give.",
     "channels": [
       {
         "name": "M-Pesa Paybill",
-        "value": "123466",
+        "value": "Number coming soon",
         "type": "mobile",
         "icon": "icons/mobile-money.svg"
       },
       {
         "name": "Airtel Money",
-        "value": "+255 735 123 456",
+        "value": "Number coming soon",
         "type": "mobile",
         "icon": "icons/mobile-money.svg"
       },
       {
         "name": "Tigo Pesa",
-        "value": "+255 713 123 456",
+        "value": "Number coming soon",
         "type": "mobile",
         "icon": "icons/mobile-money.svg"
       },
       {
         "name": "CRDB",
-        "value": "123466",
+        "value": "Number coming soon",
         "type": "bank",
         "icon": "icons/bank.svg"
       },
       {
         "name": "NMB",
-        "value": "+255 735 123 456",
+        "value": "Number coming soon",
         "type": "bank",
         "icon": "icons/bank.svg"
       },
       {
         "name": "NBC",
-        "value": "+255 713 123 456",
+        "value": "Number coming soon",
         "type": "bank",
         "icon": "icons/bank.svg"
       }
@@ -108,12 +118,12 @@
       "currency": "TZS",
       "minimum": 500,
       "quickAmounts": [
-        5000,
-        15000,
-        30000,
-        50000
+        3000,
+        4500,
+        11700,
+        58500
       ],
-      "demoNotice": "Demo only: no money is taken. To really give today, send to the number shown.",
+      "demoNotice": "Demo only: no money is taken. Official payment numbers will be published soon.",
       "amountLabel": "Amount",
       "channelLabel": "Pay with",
       "phoneLabel": "Your mobile money number",
@@ -140,7 +150,7 @@
       "eyebrow": "NOURISHING TOMORROW",
       "title": "Helping children grow",
       "titleHighlight": "stronger & healthier.",
-      "lead": "We provide nutritious meals and nutrition education to orphanage centers and vulnerable communities so children can thrive.",
+      "lead": "We are a youth-led programme providing quality morning meals to children in orphanages, so they can grow healthier, more energetic and full of hope.",
       "exploreButton": "Explore our impact",
       "sideText": "TANZANIA · COMMUNITY · CARE",
       "slides": [
@@ -189,31 +199,31 @@
     "ticker": {
       "_help": "Moving words strip",
       "items": [
-        "NOURISHING CHILDREN",
-        "BUILDING HEALTHIER COMMUNITIES",
-        "CREATING BRIGHTER FUTURES"
+        "MTOTO = CHILD",
+        "LISHE = NUTRITION",
+        "MORNING MEALS FOR CHILDREN"
       ]
     },
     "purpose": {
       "_help": "Our purpose block and figures",
       "label": "01 — OUR PURPOSE",
-      "note": "Small acts of care. Lasting change in the lives of children and communities.",
-      "title": "Providing Nutrition to Orphanage Centers.",
-      "titleHighlight": "Because every child matters.",
-      "text": "Mtoto & Lishe is a non-profit organization dedicated to improving child nutrition and overall well-being. We partner with local orphanages, schools, and communities to make sure children have access to healthy meals, care, and nutrition education.",
+      "note": "\"Mtoto na Lishe\" is Swahili for \"a child and nutrition\".",
+      "title": "Nourishing children in orphanages,",
+      "titleHighlight": "so they can thrive.",
+      "text": "Many children in orphanages start the day without a proper breakfast. For five years our group of young people has visited orphanages in Dar es Salaam, Kibaha, Bagamoyo and Kisarawe. Mtoto na Lishe turns that experience into a focused programme: fortified porridge for older children and a ready-to-use nutritional paste for the youngest, starting in Dar es Salaam and the Coast Region.",
       "button": "Discover our story",
       "stats": [
         {
-          "number": "10,000+",
-          "label": "Children Helped"
+          "number": "5",
+          "label": "Years visiting orphanages"
         },
         {
-          "number": "50",
-          "label": "Orphanages Served"
+          "number": "100",
+          "label": "Children in our starting budget"
         },
         {
-          "number": "85%",
-          "label": "Successful Cases"
+          "number": "300",
+          "label": "Children we aim to feed in 2 years"
         }
       ]
     },
@@ -221,41 +231,93 @@
       "_help": "Photo banner with WhatsApp group link",
       "backgroundImage": "images/child-2.jpg",
       "eyebrow": "CARE THAT REACHES FURTHER",
-      "title": "Child Nutrition & Care",
-      "text": "Join our community of supporters to provide daily nutritious meals, run training for caregivers, and scale our programs to reach more children.",
+      "title": "Hunger should not start the school day",
+      "text": "Without milk or fortified porridge, children face morning hunger, weak immunity, poor concentration and stunted growth. A consistent breakfast helps change that.",
       "button": "Join our community",
-      "link": "https://chat.whatsapp.com/YourGroupInviteCode"
+      "link": "https://wa.me/255765517052?text=Hello%20Mtoto%20na%20Lishe,%20I%20would%20like%20to%20join%20your%20community"
     },
     "shop": {
-      "_help": "Rotating products. price and url (WhatsApp order link) belong to each product.",
+      "_help": "ROTATING PRODUCTS. To add one: copy a { ... } block, change id (unique), name, price (numbers only), image and description. It joins the ring, cart and order form by itself. Use PNG pictures without background. 'fallback' shows only while the picture file is missing.",
       "eyebrow": "SHOP WITH PURPOSE",
-      "title": "Support Our Mission Through Our Products",
-      "text": "Every purchase directly supports child nutrition programs. By buying our products, you help us provide meals, care, and nutrition education to children in need.",
-      "orderButton": "Order via WhatsApp",
+      "title": "Shop our products",
+      "text": "Buy an item and support the programme. Product sales are planned to help fund free meals for children.",
+      "currency": "TZS",
+      "addButton": "Add to cart",
+      "addedText": "Added ✓",
+      "buyButton": "Buy now",
+      "cartIcon": "icons/cart.svg",
+      "cartLabel": "Cart",
+      "checkout": {
+        "_help": "Order form. orderEndpoint: paste a form address (for example from formspree.io) to receive orders by email. While empty, orders are a DEMO and are sent nowhere (the buyer can still send it on WhatsApp).",
+        "orderEndpoint": "",
+        "whatsappNumber": "255765517052",
+        "eyebrow": "YOUR ORDER",
+        "title": "Checkout",
+        "quantityLabel": "Quantity",
+        "totalLabel": "Total",
+        "removeLabel": "Remove",
+        "emptyText": "Your cart is empty.",
+        "emailLabel": "Email",
+        "phoneLabel": "Phone number",
+        "locationLabel": "Delivery location",
+        "locationPlaceholder": "Area, street, town",
+        "channelLabel": "Payment channel",
+        "demoNotice": "Demo only: no money is taken and the order is not sent automatically.",
+        "liveNotice": "We will contact you to confirm payment and delivery. No money is taken on this website.",
+        "placeButton": "Place order",
+        "sendingText": "Sending your order…",
+        "demoTitle": "Order ready (demo)",
+        "demoText": "Nothing was sent and no money was taken. To really order, send it to us on WhatsApp.",
+        "sentTitle": "Order sent",
+        "sentText": "Thank you! We will contact you to confirm payment and delivery.",
+        "errorText": "The order could not be sent. Please try again or use WhatsApp.",
+        "whatsappButton": "Send order on WhatsApp",
+        "closeButton": "Close",
+        "emailError": "Please enter a valid email.",
+        "phoneError": "Please enter your phone number.",
+        "locationError": "Please enter your location.",
+        "channelError": "Please choose a payment channel."
+      },
       "products": [
         {
-          "image": "images/product-flour.jpg",
-          "alt": "Nutritious Flour",
-          "name": "Nutritious Porridge Flour",
-          "description": "Porridge flour from Mtoto & Lishe. Your purchase supports our child nutrition programs.",
-          "price": "TZS 15,000",
-          "url": "https://wa.me/255735123456?text=I%20want%20to%20order%20Nutritious%20Porridge%20Flour"
+          "id": "diary",
+          "name": "Diary",
+          "price": 25000,
+          "image": "images/diary.png",
+          "fallback": "📔",
+          "description": "A Mtoto & Lishe diary for your notes and plans."
         },
         {
-          "image": "images/product-shirt.jpeg",
-          "alt": "Mtoto & Lishe T-shirt",
-          "name": "Quality kits",
-          "description": "Mtoto & Lishe branded kit. Wear it and support our child nutrition programs.",
-          "price": "TZS 20,000",
-          "url": "https://wa.me/255735123456?text=I%20want%20to%20order%20Quality%20Kits"
+          "id": "cup",
+          "name": "Cup",
+          "price": 15000,
+          "image": "images/cup.png",
+          "fallback": "☕",
+          "description": "A Mtoto & Lishe cup for your daily drink."
         },
         {
-          "image": "images/product-oil.jpg",
-          "alt": "Cooking Oil",
-          "name": "Healthy Cooking Oil",
-          "description": "Cooking oil from Mtoto & Lishe. Your purchase supports our child nutrition programs.",
-          "price": "TZS 18,000",
-          "url": "https://wa.me/255735123456?text=I%20want%20to%20order%20Healthy%20Cooking%20Oil"
+          "id": "bowl",
+          "name": "Bowl",
+          "price": 15000,
+          "image": "images/bowl.png",
+          "fallback": "🥣",
+          "description": "A bowl, perfect for a warm serving of porridge."
+        },
+        {
+          "id": "tshirt",
+          "name": "T-shirt",
+          "price": 25000,
+          "image": "images/tshirt.png",
+          "fallback": "👕",
+          "description": "Wear it and show you stand with children."
+        },
+        {
+          "id": "flour",
+          "name": "Porridge flour",
+          "price": 25000,
+          "image": "images/flour.png",
+          "fallback": "🌾",
+          "description": "Fortified porridge flour. Contains groundnut, soy and sesame."
         }
       ]
     },
@@ -264,7 +326,7 @@
       "eyebrow": "BE PART OF THE CHANGE",
       "titleLine1": "One community.",
       "titleLine2": "Many brighter futures.",
-      "text": "Join us in providing nutritious meals, caregiver training and practical nutrition education to children who need it most."
+      "text": "Funding is sought from individuals, companies, faith-based organisations and development partners. Every gift helps put breakfast in front of a child."
     },
     "game": {
       "_help": "'Make a child smile' game. items: what each amount can provide (price in TZS). jumpAt: the doll jumps from this amount.",
@@ -273,15 +335,15 @@
       "text": "Type or slide an amount and watch the little one respond.",
       "amountLabel": "I want to donate (TZS)",
       "placeholder": "0",
-      "step": 1000,
+      "step": 500,
       "sliderMaximum": 150000,
-      "jumpAt": 50000,
+      "jumpAt": 58500,
       "quickAmounts": [
-        5000,
-        15000,
-        30000,
-        50000,
-        100000
+        3000,
+        4500,
+        11700,
+        58500,
+        90000
       ],
       "waitingMessage": "Hello! I am waiting to smile with you.",
       "smallMessage": "Thank you! Add {more} more and we can provide {item}.",
@@ -289,32 +351,32 @@
       "joyMessage": "Wow, thank you so much! Now we can afford {items}!",
       "sadMessage": "Oh… my smile is fading. Every bit still helps.",
       "blessing": "May you be blessed abundantly.",
-      "note": "Amounts shown are estimates to guide your giving.",
+      "note": "Based on our budget: flour TZS 4,500 and sugar TZS 3,000 per kg; one child's monthly porridge breakfast about TZS 11,700.",
       "items": [
         {
-          "name": "a warm meal",
-          "price": 5000,
-          "icon": "🍲"
+          "name": "1 kg of sugar",
+          "price": 3000,
+          "icon": "🍬"
         },
         {
-          "name": "porridge flour",
-          "price": 15000,
+          "name": "1 kg of porridge flour",
+          "price": 4500,
           "icon": "🌾"
         },
         {
-          "name": "cooking oil",
-          "price": 18000,
-          "icon": "🛢️"
+          "name": "a month of breakfasts for one child",
+          "price": 11700,
+          "icon": "🥣"
         },
         {
-          "name": "clothes",
-          "price": 40000,
-          "icon": "👕"
+          "name": "a month of breakfasts for five children",
+          "price": 58500,
+          "icon": "🧒"
         },
         {
-          "name": "school supplies",
-          "price": 70000,
-          "icon": "📚"
+          "name": "flour worth a 20 kg batch",
+          "price": 90000,
+          "icon": "📦"
         }
       ]
     }
@@ -326,15 +388,15 @@
       "titleStart": "Together,",
       "titleHighlight": "we nourish",
       "titleEnd": "the future.",
-      "text": "At Mtoto & Lishe, we believe that every child deserves a healthy start in life. Our mission is to fight malnutrition by providing nutritious meals, education, and care to orphanage centers and vulnerable communities across Tanzania.",
+      "text": "Mtoto & Lishe is a youth-led nutrition initiative dedicated to combating undernutrition among children living in orphanages.",
       "image": "images/about-hero.jpg",
-      "caption": "Three children eating nutritious meals"
+      "caption": "Nourishing the children we serve"
     },
     "who": {
       "_help": "fanImages: the fan shows the first 4 pictures",
       "eyebrow": "THE PEOPLE BEHIND THE PURPOSE",
       "title": "Who We Are",
-      "text": "Mtoto & Lishe is a non-profit organization dedicated to improving child nutrition and overall well-being. We partner with local orphanages, schools, and communities to ensure that children have access to healthy meals, proper care, and education about nutrition.",
+      "text": "We are a group of young people who have spent the past five years in charitable work, visiting and supporting orphanages in Dar es Salaam, Kibaha (Pwani), Bagamoyo, Kisarawe and nearby areas. Seeing children go without an adequate morning meal led us to start the Mtoto na Lishe Programme.",
       "button": "See what we do",
       "fanImages": [
         {
@@ -353,60 +415,160 @@
           "image": "images/child-5.jpg",
           "alt": "Child playing"
         }
-      ]
+      ],
+      "team": {
+        "_help": "People listed under 'Who we are'. Fill in phone and email; empty shows missingText.",
+        "missingText": "Coming soon",
+        "icons": {
+          "name": "icons/user.svg",
+          "role": "icons/role.svg",
+          "phone": "icons/phone.svg",
+          "email": "icons/email.svg"
+        },
+        "members": [
+          {
+            "name": "Eng. Baraka Mlowe",
+            "role": "Co-author, programme proposal",
+            "phone": "",
+            "email": ""
+          },
+          {
+            "name": "Maselina Kihiyo",
+            "role": "Co-author, programme proposal",
+            "phone": "",
+            "email": ""
+          },
+          {
+            "name": "Mark Temba",
+            "role": "Co-author, programme proposal",
+            "phone": "",
+            "email": ""
+          },
+          {
+            "name": "Allen Chuwa",
+            "role": "Co-author, programme proposal",
+            "phone": "",
+            "email": ""
+          }
+        ]
+      }
     },
     "foundation": {
       "_help": "Vision, Mission, Values. icon can be: vision, mission or values. A card has either 'text' or a 'values' list.",
       "eyebrow": "WHAT GUIDES US",
       "title": "Our foundation",
-      "intro": "The principles that shape how we serve children, families and communities.",
+      "intro": "Where we are heading and how we intend to get there.",
       "backgroundImage": "images/child-4.jpg",
       "pillars": [
         {
           "icon": "vision",
           "title": "Vision",
-          "text": "A world where every child grows strong, healthy, and empowered to reach their full potential."
+          "text": "A well-nourished generation of orphaned and vulnerable children across Africa who grow up healthy, strong, educated and empowered to reach their full potential."
         },
         {
           "icon": "mission",
           "title": "Mission",
-          "text": "To eradicate malnutrition among orphaned and vulnerable children by providing nutritious meals, health education, and community nutrition programs."
+          "text": "To provide consistent, nutrient-rich morning meals and nutritional support to children in orphanages, beginning in Dar es Salaam and the Coast Region, then across Tanzania, East and Central Africa and the continent."
         },
         {
           "icon": "values",
-          "title": "Core Values",
-          "values": [
-            "Compassion",
-            "Nutrition First",
-            "Collaboration",
-            "Sustainability"
-          ]
+          "title": "Our goal",
+          "text": "To improve the nutritional status, health and development of orphaned and vulnerable children through consistent, quality morning nutrition."
         }
       ]
     },
     "journey": {
-      "eyebrow": "OUR JOURNEY SO FAR",
+      "eyebrow": "OUR STARTING POINT AND TARGET",
       "stats": [
         {
-          "number": "10,000+",
-          "label": "Children Fed"
+          "number": "5",
+          "label": "Years visiting orphanages"
         },
         {
-          "number": "50",
-          "label": "Orphanages Supported"
+          "number": "100",
+          "label": "Children in our starting budget"
         },
         {
-          "number": "85%",
-          "label": "Success Rate",
-          "note": "In nutrition improvement"
+          "number": "300",
+          "label": "Children we aim to feed in 2 years"
         }
       ]
     },
     "cta": {
       "eyebrow": "YOUR SUPPORT MAKES A DIFFERENCE",
       "title": "Join Us in Making a Difference",
-      "text": "Learn more about our work and how you can support our efforts to improve child health and nutrition."
-    }
+      "text": "Volunteer, partner with us or give. Young people and communities are at the heart of this programme."
+    },
+    "moreSections": [
+      {
+        "_help": "style 'typewriter': one green panel whose points write themselves.",
+        "style": "typewriter",
+        "eyebrow": "WHY IT MATTERS",
+        "title": "The challenge we see",
+        "intro": "Orphanages work hard to meet basic needs, but limited resources make daily nutrition difficult.",
+        "cards": [
+          {
+            "tag": "01",
+            "title": "Mornings without breakfast",
+            "text": "Many children lack milk or fortified porridge at the start of the day."
+          },
+          {
+            "tag": "02",
+            "title": "Effects on growth and learning",
+            "text": "Stunted growth, weak immunity, poor concentration, frequent illness and emotional distress."
+          },
+          {
+            "tag": "03",
+            "title": "Limited variety",
+            "text": "Meals often rely on cereals and legumes, leaving gaps in protein, vitamins and minerals."
+          }
+        ]
+      },
+      {
+        "_help": "style 'growth': the child grows through these ages, then starts again. image: optional picture for an age (e.g. images/age-1.png); empty shows the drawing.",
+        "style": "growth",
+        "eyebrow": "WHO WE SERVE",
+        "title": "Children aged 6 months to 10 years",
+        "intro": "Food is matched to each stage of growth.",
+        "cards": [
+          {
+            "tag": "6–8 months",
+            "title": "First foods",
+            "text": "Complementary foods alongside continued breastfeeding where possible. From six months, breast milk alone is not enough: a baby needs about 200 kcal a day from other foods, given 2–3 times daily (WHO).",
+            "_source": "WHO/PAHO Guiding Principles for Complementary Feeding of the Breastfed Child",
+            "image": ""
+          },
+          {
+            "tag": "9–11 months",
+            "title": "Growing textures",
+            "text": "Age-appropriate foods with suitable texture, variety and nutrient density. Energy needed from food rises to about 300 kcal a day, and food must now supply about 97% of the iron a baby needs (WHO).",
+            "_source": "WHO/PAHO Guiding Principles for Complementary Feeding of the Breastfed Child",
+            "image": ""
+          },
+          {
+            "tag": "12–23 months",
+            "title": "Diverse meals",
+            "text": "Continued breastfeeding where possible and nutrient-dense meals. Food should now give about 550 kcal a day, yet only 8% of Tanzanian children aged 6–23 months get a minimum acceptable diet (TDHS 2022).",
+            "_source": "WHO/PAHO Guiding Principles; Tanzania DHS-MIS 2022 Summary Report",
+            "image": ""
+          },
+          {
+            "tag": "2–5 years",
+            "title": "Balanced meals",
+            "text": "Balanced meals and nutritious porridge for growth and development. The brain reaches about 90% of its adult size by age five, while 30% of Tanzanian children under five are stunted (TDHS 2022).",
+            "_source": "University of Queensland, Brain development by numbers; Tanzania DHS-MIS 2022 Summary Report",
+            "image": ""
+          },
+          {
+            "tag": "6–10 years",
+            "title": "Fuel for school",
+            "text": "Nutritious breakfast and fortified porridge for energy and learning. About one in three Tanzanian children aged 5–9 has anaemia, which can leave a child tired and less able to concentrate in class.",
+            "_source": "Tanzania National Nutrition Survey 2018, reported in ENN Field Exchange 66",
+            "image": ""
+          }
+        ]
+      }
+    ]
   },
   "work": {
     "_help": "SECTION 7 - OUR IMPACT PAGE",
@@ -414,178 +576,300 @@
       "eyebrow": "OUR WORK · OUR IMPACT",
       "title": "Impacting lives,",
       "titleHighlight": "one meal at a time.",
-      "text": "Discover the programs, stories, and partnerships that help us bring nutrition, health, and hope to children across Tanzania. Our key activities include:",
+      "text": "Our work centres on consistent morning nutrition for children in orphanages. Our planned activities include:",
       "image": "images/work-hero.jpg",
       "activities": [
-        "Providing nutritious meals to orphanages and vulnerable communities",
-        "Training caregivers on child nutrition and health",
-        "Running community awareness campaigns on balanced diets",
-        "Partnering with schools to support child development"
+        "Daily fortified porridge for older children",
+        "Ready-to-use nutritional paste for children aged 6 to 24 months",
+        "Quarterly growth checks and progress reports",
+        "Orphanage kitchen gardens for vegetables and herbs",
+        "Engaging young people and communities as volunteers"
       ]
     },
     "programs": {
       "_help": "Past programs slider. Add as many programs as you like.",
-      "eyebrow": "OUR TRACK RECORD",
-      "title": "Our Past Programs",
-      "intro": "A look at initiatives that have helped bring nutrition, knowledge and hope to children.",
-      "label": "PROGRAM",
+      "eyebrow": "WHERE WE COME FROM",
+      "title": "What we have done so far",
+      "intro": "Five years of charitable work that led to this programme.",
+      "label": "ACTIVITY",
       "items": [
         {
           "image": "images/program1.jpg",
-          "alt": "Healthy Start 2024",
-          "title": "Healthy Start 2024",
-          "text": "Provided 50,500 meals to 5 orphanages"
+          "alt": "Visits",
+          "title": "Orphanage visits",
+          "text": "Regular visits in Dar es Salaam, Kibaha, Bagamoyo, Kisarawe and surrounding areas."
         },
         {
           "image": "images/program2.jpg",
-          "alt": "Nutrition Education",
-          "title": "Nutrition Education Campaign",
-          "text": "Trained caregivers on balanced diet planning"
+          "alt": "Donations",
+          "title": "Donations",
+          "text": "Supporting orphanages with donations."
         },
         {
           "image": "images/program3.jpg",
-          "alt": "Feeding Hope",
-          "title": "Feeding Hope",
-          "text": "Delivered emergency food relief during drought"
+          "alt": "Community",
+          "title": "Community events",
+          "text": "Events that brought people together for the children."
         }
       ]
     },
     "events": {
       "_help": "Upcoming programs. Update 'collected' when money comes in; the bar and percentage work themselves out. Empty collected means 0. contributeLink: leave empty to open the donation popup, or paste a WhatsApp/payment link.",
-      "eyebrow": "GET INVOLVED",
-      "title": "What’s Coming Next",
-      "intro": "Every contribution helps turn an intention into practical support.",
+      "eyebrow": "WHAT WE NEED",
+      "title": "What's Coming Next",
+      "intro": "Planned breakfast needs from our 2027 budget. 'Covered' is the budget's estimate of current provision, not money received through this website.",
       "backgroundImage": "images/who-right.jpg",
-      "collectedLabel": "Collected",
+      "collectedLabel": "Covered (estimate)",
       "neededLabel": "Needed",
-      "fundedLabel": "funded",
+      "fundedLabel": "covered",
       "contributeButton": "Contribute",
       "items": [
         {
-          "date": "October 2025",
-          "title": "School Nutrition Week",
-          "text": "Feeding 1,000 school kids",
-          "needed": "$3,000",
-          "collected": "$3,200",
+          "date": "January 2027",
+          "title": "BUROMA breakfasts",
+          "text": "Porridge flour and sugar for about 75 children.",
+          "needed": "TZS 508,500",
+          "collected": "TZS 253,500",
           "contributeLink": ""
         },
         {
-          "date": "December 2025",
-          "title": "Christmas Meal Drive",
-          "text": "Serving 5,000 festive meals",
-          "needed": "$10,000",
-          "collected": "$7,500",
+          "date": "January 2027",
+          "title": "LICBON breakfasts",
+          "text": "Porridge flour and sugar for about 40 children.",
+          "needed": "TZS 817,500",
+          "collected": "TZS 402,000",
           "contributeLink": ""
         },
         {
-          "date": "January 2025",
-          "title": "Caregivers Training Program",
-          "text": "Expanding to 10 new orphanages",
-          "needed": "$6,000",
-          "collected": "",
+          "date": "Full year 2027",
+          "title": "Both centres",
+          "text": "A year of porridge flour and sugar for both centres.",
+          "needed": "TZS 18,220,500",
+          "collected": "TZS 10,416,000",
           "contributeLink": ""
         }
       ]
     },
     "stories": {
-      "_help": "Success stories slider. Each story has its own picture.",
+      "_help": "SUCCESS STORIES. Replace these with real stories, with the guardian's permission.",
       "eyebrow": "PEOPLE & PROGRESS",
       "title": "Success Stories",
-      "intro": "Real moments of care, progress and hope from the communities we serve.",
+      "intro": "Real moments of care, progress and hope from the children and centres we support.",
       "label": "STORY",
       "signoff": "A story of care. A future with hope.",
       "items": [
         {
-          "date": "2024",
-          "title": "Mary’s Journey",
-          "text": "From malnutrition to thriving in school after joining our feeding program.",
+          "date": "Coming soon",
+          "title": "A child's story",
+          "text": "We will share how regular breakfasts make a difference, with the guardian's permission.",
           "image": "images/child-1.jpg"
         },
         {
-          "date": "2023",
-          "title": "Hope Restored",
-          "text": "A community transformed through nutrition education and local gardens.",
+          "date": "Coming soon",
+          "title": "A centre's story",
+          "text": "Carers at the centres we support will tell us what has changed.",
           "image": "images/child-2.jpg"
         },
         {
-          "date": "2022",
-          "title": "New Strength",
-          "text": "Joseph gained weight and energy thanks to regular nutritious meals.",
+          "date": "Coming soon",
+          "title": "A volunteer's story",
+          "text": "Young volunteers will share what they have seen and learned.",
           "image": "images/child-3.jpg"
         }
       ]
     },
     "partners": {
+      "_help": "Circle of partners. logo: put the file in the logos folder and write e.g. \"logos/buroma.png\" (empty shows 'short' instead). link: website or social page.",
       "eyebrow": "STRONGER TOGETHER",
-      "_buttonsHelp": "Optional buttons: fill in \"text\" and \"link\" to show one, leave empty to hide. link can be \"donate\" (opens the donation popup), \"mailto:name@example.org\", \"tel:+255...\" or \"https://...\"",
-      "title": "Our Partners",
-      "intro": "Partnerships bring people, knowledge and resources together to make lasting change possible.",
-      "backgroundImage": "images/contact-hero.jpg",
-      "label": "PARTNER",
-      "footerLabel": "UNITED FOR CHILD WELLBEING",
+      "title": "Our partners and circle of support",
+      "intro": "Tap an icon to learn more. Drag the circle to turn it.",
       "items": [
         {
-          "image": "images/partner1.jpg",
-          "alt": "Partner Organization 1",
-          "name": "partner 1",
-          "text": "Working together to strengthen support for children and families.",
-          "button": {
-            "text": "",
-            "link": ""
-          }
+          "name": "BUROMA",
+          "logo": "",
+          "short": "BU",
+          "tag": "IN OUR BUDGET",
+          "text": "A centre in our breakfast budget, starting with 65 children.",
+          "buttonText": "Visit partner",
+          "link": ""
         },
         {
-          "image": "images/partner2.jpg",
-          "alt": "Partner Organization 2",
-          "name": "partner 2",
-          "text": "Sharing commitment, knowledge and practical action for healthier communities.",
-          "button": {
-            "text": "",
-            "link": ""
-          }
+          "name": "LICBON",
+          "logo": "",
+          "short": "LI",
+          "tag": "IN OUR BUDGET",
+          "text": "A centre in our breakfast budget, starting with 35 children.",
+          "buttonText": "Visit partner",
+          "link": ""
         },
         {
-          "image": "images/partner3.jpg",
-          "alt": "Partner Organization 3",
-          "name": "partner 3",
-          "text": "Building connections that help nutrition initiatives reach further.",
-          "button": {
-            "text": "",
-            "link": ""
-          }
+          "name": "Government",
+          "logo": "",
+          "short": "🏛️",
+          "tag": "PARTNERSHIP WE ARE SEEKING",
+          "text": "Government agencies that can help us reach more children safely.",
+          "buttonText": "Partner with us",
+          "link": "#contact"
+        },
+        {
+          "name": "NGOs",
+          "logo": "",
+          "short": "🤝",
+          "tag": "PARTNERSHIP WE ARE SEEKING",
+          "text": "Local and international NGOs, including for expansion beyond Tanzania.",
+          "buttonText": "Partner with us",
+          "link": "#contact"
+        },
+        {
+          "name": "Companies",
+          "logo": "",
+          "short": "🏢",
+          "tag": "PARTNERSHIP WE ARE SEEKING",
+          "text": "Corporate and in-kind support for food, transport and equipment.",
+          "buttonText": "Partner with us",
+          "link": "#contact"
+        },
+        {
+          "name": "Faith groups",
+          "logo": "",
+          "short": "🕊️",
+          "tag": "PARTNERSHIP WE ARE SEEKING",
+          "text": "Faith-based organisations that care for children.",
+          "buttonText": "Partner with us",
+          "link": "#contact"
+        },
+        {
+          "name": "Food lab",
+          "logo": "",
+          "short": "🔬",
+          "tag": "PARTNERSHIP WE ARE SEEKING",
+          "text": "A partner laboratory to test nutrition and safety of our foods.",
+          "buttonText": "Partner with us",
+          "link": "#contact"
+        },
+        {
+          "name": "Volunteers",
+          "logo": "",
+          "short": "🙋",
+          "tag": "PARTNERSHIP WE ARE SEEKING",
+          "text": "Young people and community members who give time and skills.",
+          "buttonText": "Volunteer",
+          "link": "https://wa.me/255765517052?text=Hello,%20I%20want%20to%20volunteer%20for%20Mtoto%20na%20Lishe"
         }
       ]
-    }
+    },
+    "moreSections": [
+      {
+        "_help": "style 'flour': the sack turns in the middle; each card is an ingredient (tag = share, text = weight).",
+        "style": "flour",
+        "image": "images/flour.png",
+        "imageAlt": "20 kg sack of porridge flour",
+        "sackLabel": "20 kg",
+        "eyebrow": "OUR PORRIDGE FLOUR",
+        "title": "What goes into each batch",
+        "intro": "The planned blend, by weight, for a 20 kg batch.",
+        "cards": [
+          {
+            "tag": "25%",
+            "title": "Finger millet",
+            "text": "5 kg"
+          },
+          {
+            "tag": "20%",
+            "title": "Soybeans",
+            "text": "4 kg"
+          },
+          {
+            "tag": "15%",
+            "title": "White sorghum",
+            "text": "3 kg"
+          },
+          {
+            "tag": "15%",
+            "title": "Cowpeas",
+            "text": "3 kg"
+          },
+          {
+            "tag": "8%",
+            "title": "Groundnuts",
+            "text": "1.6 kg"
+          },
+          {
+            "tag": "7%",
+            "title": "Pumpkin seeds",
+            "text": "1.4 kg"
+          },
+          {
+            "tag": "5%",
+            "title": "Sesame seeds",
+            "text": "1 kg"
+          },
+          {
+            "tag": "5%",
+            "title": "Baobab powder",
+            "text": "1 kg"
+          }
+        ]
+      },
+      {
+        "style": "typewriter",
+        "eyebrow": "BUILT TO LAST",
+        "title": "Sustainability",
+        "intro": "Four ways we plan to keep the meals coming.",
+        "cards": [
+          {
+            "tag": "01",
+            "title": "Local production",
+            "text": "Making our products within or near partner orphanages."
+          },
+          {
+            "tag": "02",
+            "title": "Kitchen gardens",
+            "text": "Vegetables and herbs grown at orphanages."
+          },
+          {
+            "tag": "03",
+            "title": "Retail packs",
+            "text": "Sales to the public that help fund free distribution."
+          },
+          {
+            "tag": "04",
+            "title": "Long-term partners",
+            "text": "Agencies, NGOs, companies, faith groups and individual donors."
+          }
+        ]
+      }
+    ]
   },
   "contact": {
     "_help": "SECTION 8 - CONTACT PAGE. Donation channels come first, then 'hear from you'. Icons: change one line to use another picture or https link.",
     "channelsSection": {
       "eyebrow": "GIVE WITH EASE",
       "title": "Our donation channels",
-      "text": "Choose your most convenient way to give. Every contribution counts.",
+      "text": "Choose the channel that suits you. Official numbers will be published soon.",
       "button": "Donate now"
     },
     "eyebrow": "LET'S START A CONVERSATION",
     "title": "We'd love to",
     "titleHighlight": "hear from you.",
-    "intro": "Whether you want to donate, volunteer, partner with us, or simply ask a question, we’re here for you.",
+    "intro": "Whether you want to donate, volunteer, partner with us or ask a question, we are here for you.",
     "_buttonsHelp": "Optional buttons: fill in \"text\" and \"link\" to show one, leave empty to hide. link can be \"donate\" (opens the donation popup), \"mailto:name@example.org\", \"tel:+255...\" or \"https://...\"",
     "emailLabel": "Email",
-    "email": "info@mtotolishe.org",
+    "email": "",
     "emailIcon": "icons/email.svg",
     "emailButton": {
       "text": "",
       "link": ""
     },
     "phoneLabel": "Phone",
-    "phone": "+255 712-945 678",
+    "phone": "+255 765 517 052",
     "phoneIcon": "icons/phone.svg",
     "phoneButton": {
-      "text": "",
-      "link": ""
+      "text": "Volunteer on WhatsApp",
+      "link": "https://wa.me/255765517052?text=hey%2C%20i%20want%20to%20volunteer%20for%20mtoto%20na%20lishe"
     },
     "addressLabel": "Visit / Post",
-    "address": "Mtoto & Lishe, P.O Box 12945, Dar es Salaam, Tanzania",
+    "address": "Dar es Salaam, Tanzania",
     "addressIcon": "icons/address.svg",
     "addressButton": {
       "text": "",
@@ -610,36 +894,35 @@
     "socialSection": {
       "eyebrow": "KEEP IN TOUCH",
       "title": "Stay connected.",
-      "text": "Together, we can fight malnutrition and give every child a healthier tomorrow.",
+      "text": "Together we can help every child start the day nourished.",
       "_iconHelp": "icon: leave empty to show the symbol, or add a picture path / https link",
       "links": [
         {
           "name": "Facebook",
-          "url": "https://www.facebook.com",
+          "url": "",
           "symbol": "f",
           "icon": ""
         },
         {
           "name": "Instagram",
-          "url": "https://www.instagram.com",
+          "url": "",
           "symbol": "◎",
           "icon": ""
         },
         {
           "name": "YouTube",
-          "url": "https://www.youtube.com",
+          "url": "",
           "symbol": "▶",
           "icon": ""
         },
         {
           "name": "WhatsApp",
-          "url": "https://wa.me/1234567890",
+          "url": "https://wa.me/255765517052",
           "symbol": "◉",
           "icon": ""
         }
       ]
     },
-    "_volunteerHelp": "volunteerUrl is saved here but no button on the site uses it yet.",
-    "volunteerUrl": "https://wa.me/255765517052?text=hey%2C%20i%20want%20to%20volunteer%20for%20mtoto%20na%20lishe"
+    "_emptyHelp": "Leave email, phone or address empty to hide it. A social link with an empty url is hidden too."
   }
 }

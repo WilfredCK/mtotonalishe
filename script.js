@@ -9,12 +9,13 @@
      3. Shared pieces (buttons, headings)
      4. Header and footer
      5. Pages: Home, About, Work, Contact
-     6. Sliders: hero, photo fan, products, programs, stories
+     6. Sliders: hero, photo fan, programs, stories
      7. Effects: scroll reveal, counters, section photos, card animation
      8. Contact form
      9. Navigation and start-up
    Other files: donate.js (payment popup), game.js (smile game),
-   menu.js (round menu). Colours: theme.css. Timings: data.json > settings.
+   menu.js (round menu), partners.js (partner circle),
+   shop.js (products and orders), sections.js (typing, growing child, flour, team). Colours: theme.css. Timings: data.json > settings.
    ========================================================================== */
 (() => {
   "use strict";
@@ -118,6 +119,14 @@
     document.body.classList.toggle("menu-everywhere", DATA.settings.menuButtonOnDesktop === true);
   }
 
+  // extra information blocks listed in data.json under "moreSections"
+  const infoSections = list => (list || []).map(block => window.ML.sections.has(block.style)
+    ? window.ML.sections.html(block, heading(block.eyebrow, block.title, block.intro))
+    : `
+    <section class="info-section"><div class="container">${heading(block.eyebrow, block.title, block.intro)}
+      ${swipeRow(`info-grid info-count-${block.cards.length}`, block.cards.map(c => `<article class="info-card reveal">${c.tag ? `<span class="info-tag">${esc(c.tag)}</span>` : ""}<h3>${esc(c.title)}</h3><p>${esc(c.text)}</p></article>`).join(""))}
+    </div></section>`).join("");
+
   /* ---------- 5. PAGES ---------------------------------------------------- */
 
   /* 5a. Home */
@@ -143,7 +152,7 @@
       <div class="image-band-photo" aria-hidden="true"></div>
       <div class="image-band-copy reveal"><p class="section-kicker">${esc(community.eyebrow)}</p><h2>${esc(community.title)}</h2><p>${esc(community.text)}</p><a class="button button-green" href="${esc(community.link)}" target="_blank" rel="noopener">${esc(community.button)} <span>↗</span></a></div>
     </section>
-    <section class="products-section"><div class="container">${heading(shop.eyebrow, shop.title, shop.text)}${productRing(shop)}</div></section>
+    <section class="products-section"><div class="container">${heading(shop.eyebrow, shop.title, shop.text)}${window.ML.shop.html(shop)}</div></section>
     <section class="container join-panel reveal"><div><p class="eyebrow">${esc(joinPanel.eyebrow)}</p><h2>${esc(joinPanel.titleLine1)}<br>${esc(joinPanel.titleLine2)}</h2><p>${esc(joinPanel.text)}</p></div>${donateButton()}</section>
     ${window.ML.game.html()}`;
   }
@@ -161,8 +170,9 @@
     <section class="who-section"><div class="container who-grid">
       <div class="who-copy reveal"><p class="section-kicker">${esc(who.eyebrow)}</p><h2>${esc(who.title)}</h2><p>${esc(who.text)}</p><a href="#work" class="button who-button">${esc(who.button)} <span>↗</span></a></div>
       <div class="fan-column"><div class="card-fan reveal">${who.fanImages.slice(0, 4).map((c, i) => `<figure class="fan-card" data-pos="${i}">${safeImg(c.image, c.alt)}</figure>`).join("")}</div>${dots("fan")}</div>
-    </div></section>
+    </div>${window.ML.sections.team(who.team)}</section>
     <section class="pillar-section" data-photo="${esc(foundation.backgroundImage)}"><div class="container">${heading(foundation.eyebrow, foundation.title, foundation.intro)}${swipeRow("pillar-grid", foundation.pillars.map(pillar).join(""))}</div></section>
+    ${infoSections(DATA.about.moreSections)}
     <section class="impact-block"><div class="container"><p class="eyebrow" style="color:#fff">${esc(journey.eyebrow)}</p><div class="stats-strip">${stats(journey.stats)}</div></div></section>
     <section class="about-cta"><div class="container join-panel reveal"><div><p class="eyebrow">${esc(cta.eyebrow)}</p><h2>${esc(cta.title)}</h2><p>${esc(cta.text)}</p></div>${donateButton()}</div></section>`;
   }
@@ -195,7 +205,6 @@
   function renderWork() {
     const { hero, programs, events, stories, partners } = DATA.work;
     const tones = ["#e8a35d", "#5f9c78", "#6c91ad"];
-    const marks = ["✦", "♡", "✺"];
 
     return `
     <section class="work-intro image-background" style="--section-photo:url('${esc(hero.image)}')">
@@ -210,25 +219,26 @@
     <section class="story-section-work"><div class="container">${heading(stories.eyebrow, stories.title, stories.intro)}
       <div class="success-slider" aria-roledescription="carousel">
         <div class="success-stage">
-          <div class="success-track">${stories.items.map((s, i) => `<article class="success-slide ${i === 0 ? "is-current" : ""}" aria-hidden="${i !== 0}" style="--story-tone:${tones[i % 3]};--story-photo:url('${esc(s.image)}')"><div class="success-story-content"><span class="success-index">${esc(stories.label)} ${pad(i + 1)} · ${esc(s.date)}</span><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p><span class="success-signoff">${esc(stories.signoff)}</span></div><div class="success-story-mark" aria-hidden="true"><span>${marks[i % 3]}</span></div></article>`).join("")}</div>
+          <div class="success-track">${stories.items.map((s, i) => `<article class="success-slide ${i === 0 ? "is-current" : ""}" aria-hidden="${i !== 0}" style="--story-tone:${tones[i % 3]};--story-photo:url('${esc(s.image)}')"><div class="success-story-content"><span class="success-index">${esc(stories.label)} ${pad(i + 1)} · ${esc(s.date)}</span><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p><span class="success-signoff">${esc(stories.signoff)}</span></div></article>`).join("")}</div>
         </div>
         ${dots("success")}
       </div>
     </div></section>
-    <section class="partner-section" data-photo="${esc(partners.backgroundImage)}"><div class="container">${heading(partners.eyebrow, partners.title, partners.intro)}${swipeRow("partner-grid", partners.items.map((p, i) => `<article class="partner-card reveal"><div class="partner-image">${safeImg(p.image, p.alt)}</div><div class="partner-copy"><span class="partner-number">${esc(partners.label)} / ${pad(i + 1)}</span><h3>${esc(p.name)}</h3><p>${esc(p.text)}</p><span class="partner-link-label">${esc(partners.footerLabel)} <b>↗</b></span>${cardButton(p.button)}</div></article>`).join(""))}</div></section>`;
+    ${infoSections(DATA.work.moreSections)}
+    ${window.ML.partners.html(partners)}`;
   }
 
   /* 5d. Contact: donation channels first, then "hear from you" */
   function renderContact() {
     const d = DATA.contact, channels = d.channelsSection, form = d.form, social = d.socialSection;
-    const detail = (image, label, value, button) =>
+    const detail = (image, label, value, button) => !value ? "" :
       `<div class="contact-detail">${icon(image)}<div><b>${esc(label)}</b><span>${esc(value)}</span>${cardButton(button)}</div></div>`;
     const channel = c => `<article class="channel-card reveal">${icon(c.icon)}<div><b>${esc(c.name)}</b><span>${esc(c.value)}</span></div></article>`;
 
     return `
     <section class="channel-section"><div class="container">
       ${heading(channels.eyebrow, channels.title, channels.text)}
-      ${swipeRow("channel-grid", DATA.donation.channels.map(channel).join(""))}
+      <div class="channel-grid">${DATA.donation.channels.map(channel).join("")}</div>
       <button type="button" class="button button-orange donate-trigger channel-donate">${esc(channels.button)} <span>↗</span></button>
     </div></section>
     <section class="contact-layout"><div class="container contact-grid">
@@ -240,7 +250,7 @@
         <p class="form-success" id="form-success" role="status">${esc(form.success)}</p><p class="form-error" id="form-error" role="alert">${esc(form.error)}</p>
       </div>
     </div></section>
-    <section class="social-section"><div class="container social-inner"><div><p class="eyebrow">${esc(social.eyebrow)}</p><h2>${esc(social.title)}</h2><p>${esc(social.text)}</p></div><div class="social-links">${social.links.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener" aria-label="${esc(s.name)}">${icon(s.icon || s.symbol)}</a>`).join("")}</div></div></section>`;
+    <section class="social-section"><div class="container social-inner"><div><p class="eyebrow">${esc(social.eyebrow)}</p><h2>${esc(social.title)}</h2><p>${esc(social.text)}</p></div><div class="social-links">${social.links.filter(s => s.url).map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener" aria-label="${esc(s.name)}">${icon(s.icon || s.symbol)}</a>`).join("")}</div></div></section>`;
   }
 
   /* ---------- 6. SLIDERS -------------------------------------------------- */
@@ -293,109 +303,6 @@
     mark = makeDots($(".fan-dots"), cards.length, i => { show(i); restart(); });
     show(0);
     restart();
-  }
-
-  /* 6c. Home page product ring (add products in data.json and they join automatically) */
-  function productRing(shop) {
-    const items = shop.products;
-    if (!items.length) return "";
-    const total = items.length * Math.ceil(8 / items.length); // repeat until the ring looks full
-    const cards = Array.from({ length: total }, (_, i) => {
-      const p = items[i % items.length];
-      return `<button type="button" class="ring-item" tabindex="-1">${safeImg(p.image, p.alt || p.name)}<span>${esc(p.name)}</span></button>`;
-    }).join("");
-    return `<div class="product-ring">
-      <div class="ring-stage" aria-hidden="true">${cards}</div>
-      <div class="ring-controls">${dots("ring")}<button type="button" class="ring-arrow ring-play" aria-label="Pause rotation">❚❚</button></div>
-      <div class="ring-choices" role="group" aria-label="Choose a product">${items.map((p, i) => `<button type="button" class="ring-choice" data-choice="${i}">${esc(p.name)}</button>`).join("")}</div>
-      <div class="ring-info"><div><h3></h3><strong></strong><p></p></div><a class="button button-green" target="_blank" rel="noopener">${esc(shop.orderButton)} <span>↗</span></a></div></div>`;
-  }
-
-  let ringFrame = 0;
-  function setupProductRing() {
-    cancelAnimationFrame(ringFrame);
-    const root = $(".product-ring");
-    if (!root) return;
-    const stage = $(".ring-stage", root), cards = $$(".ring-item", root), items = DATA.home.shop.products;
-    const step = 360 / cards.length, play = $(".ring-play", root), info = $(".ring-info", root);
-    let angle = 0, target = null, shown = -1, last = 0, holdUntil = 0, hover = false, drag = null, dragged = false;
-    let stopped = prefersReducedMotion();
-
-    const mark = makeDots($(".ring-dots", root), items.length, i => choose(i));
-
-    // details box under the ring
-    const show = i => {
-      if (i === shown) return;
-      shown = i;
-      const p = items[i];
-      $("h3", info).textContent = p.name;
-      $("strong", info).textContent = p.price || "";
-      $("p", info).textContent = p.description || "";
-      $("a", info).href = p.url;
-      mark(i);
-      $$(".ring-choice", root).forEach((b, n) => { b.classList.toggle("active", n === i); b.setAttribute("aria-pressed", String(n === i)); });
-    };
-
-    // turning
-    const shortest = slot => ((-slot * step - angle) % 360 + 540) % 360 - 180;
-    const frontSlot = () => wrap(Math.round(-angle / step), cards.length);
-    const turnTo = slot => { target = angle + shortest(slot); holdUntil = performance.now() + 9000; show(slot % items.length); };
-    const choose = i => { // turn to the closest copy of this product
-      const slots = cards.map((_, n) => n).filter(n => n % items.length === i);
-      turnTo(slots.reduce((a, b) => Math.abs(shortest(b)) < Math.abs(shortest(a)) ? b : a));
-    };
-
-    const draw = () => {
-      const radius = (stage.clientWidth - cards[0].offsetWidth) / 2;
-      cards.forEach((card, i) => {
-        const t = (i * step + angle) * Math.PI / 180, depth = (Math.cos(t) + 1) / 2; // 1 = front, 0 = back
-        const x = Math.sin(t) * radius, y = (1 - depth) * -95, scale = .48 + .52 * Math.pow(depth, 1.6);
-        card.style.transform = `translate(-50%,0) translate(${x}px,${y}px) perspective(700px) rotateY(${-Math.sin(t) * 38}deg) scale(${scale})`;
-        card.style.zIndex = Math.round(depth * 100);
-        card.style.filter = `brightness(${.7 + .3 * depth})`;
-      });
-    };
-
-    const loop = now => {
-      if (!root.isConnected) return;
-      const dt = Math.min(now - (last || now), 50);
-      last = now;
-      if (target !== null) {
-        angle += (target - angle) * Math.min(dt / 160, 1);
-        if (Math.abs(target - angle) < .1) { angle = target; target = null; }
-      } else if (!stopped && !hover && !drag && now > holdUntil && !root.contains(document.activeElement?.closest(".ring-choice,.ring-info"))) {
-        angle += dt * DATA.settings.productRingSpeed / 1000;
-        show(frontSlot() % items.length);
-      }
-      draw();
-      ringFrame = requestAnimationFrame(loop);
-    };
-
-    // controls
-    const setPlay = () => { play.textContent = stopped ? "▶" : "❚❚"; play.setAttribute("aria-label", stopped ? "Start rotation" : "Pause rotation"); };
-    play.addEventListener("click", () => { stopped = !stopped; holdUntil = 0; setPlay(); });
-    $$(".ring-choice", root).forEach(b => b.addEventListener("click", () => choose(Number(b.dataset.choice))));
-    cards.forEach((c, i) => c.addEventListener("click", () => { if (!dragged) turnTo(i); }));
-
-    // drag or swipe to revolve by hand
-    stage.addEventListener("pointerdown", e => { drag = { x: e.clientX, angle }; dragged = false; target = null; });
-    stage.addEventListener("pointermove", e => {
-      if (!drag) return;
-      const dx = e.clientX - drag.x;
-      if (!dragged && Math.abs(dx) > 6) { dragged = true; stage.setPointerCapture(e.pointerId); }
-      if (dragged) { angle = drag.angle + dx * .28; show(frontSlot() % items.length); }
-    });
-    const release = () => { if (!drag) return; drag = null; if (dragged) turnTo(frontSlot()); };
-    ["pointerup", "pointercancel"].forEach(name => stage.addEventListener(name, release));
-    stage.addEventListener("pointerleave", () => { if (!dragged) drag = null; });
-    [stage, info].forEach(el => {
-      el.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") hover = true; });
-      el.addEventListener("pointerleave", () => { hover = false; });
-    });
-
-    setPlay();
-    show(0);
-    ringFrame = requestAnimationFrame(loop);
   }
 
   /* 6d. Past programs: looping slider with the current program large in the middle */
@@ -515,7 +422,7 @@
   }
 
   // clicking a card never opens anything: it pops, its icon spins and its colour changes
-  const CARDS = ".pillar,.program-slide,.event-card,.partner-card,.success-slide,.contact-detail,.channel-card,.stat,.activity-list>div,.fan-card,.ring-item,.ring-info";
+  const CARDS = ".pillar,.program-slide,.event-card,.info-card,.success-slide,.contact-detail,.channel-card,.stat,.activity-list>div,.fan-card,.ring-info";
 
   const CONTROLS = "a,button,input,select,textarea,label,[data-no-card]";
   const isInnerControl = (target, card) => { const control = target.closest(CONTROLS); return control && control !== card && card.contains(control); };
@@ -598,12 +505,14 @@
     setupHeroSlides();
     setupCardFan();
     setupSwipeRows();
-    setupProductRing();
+    window.ML.shop.setup();
+    window.ML.sections.setup();
     setupProgramSlider();
     setupSuccessStories();
     setupCounters();
     setupForm();
     window.ML.game.setup();
+    window.ML.partners.setup();
   }
 
   // listeners that are added once for the whole site
@@ -613,7 +522,7 @@
       const donate = e.target.closest(".donate-trigger");
       if (donate) window.ML.donate.open({ purpose: donate.closest(".event-card")?.querySelector("h3")?.textContent });
       else if (e.target.closest("[data-close-modal]")) window.ML.donate.close();
-      else if (!e.target.closest(".modal,.radial-menu,.smile-game")) handleCardClick(e);
+      else if (!e.target.closest(".modal,.radial-menu,.smile-game,.orbit,.type-panel,.growth,.flour-stage")) handleCardClick(e);
     });
     document.addEventListener("keydown", e => {
       if (e.key === "Escape") { window.ML.donate.close(); window.ML.menu.close(); }
@@ -645,7 +554,7 @@
   }
 
   // tools shared with donate.js, game.js and menu.js
-  Object.assign(window.ML, { $, $$, esc, icon, data: () => DATA, page: currentPage, reducedMotion: prefersReducedMotion });
+  Object.assign(window.ML, { $, $$, esc, icon, wrap, makeDots, dots, data: () => DATA, page: currentPage, reducedMotion: prefersReducedMotion });
 
   document.addEventListener("DOMContentLoaded", init);
 })();
