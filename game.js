@@ -39,7 +39,7 @@
         <div class="game-input"><button type="button" data-step="-1" aria-label="Less">−</button><input id="game-amount" type="number" inputmode="numeric" min="0" placeholder="${e(g.placeholder)}"><button type="button" data-step="1" aria-label="More">+</button></div>
         <input id="game-range" type="range" min="0" max="${g.sliderMaximum}" step="${g.step}" value="0" aria-label="${e(g.amountLabel)}">
         <div class="chips">${g.quickAmounts.map(n => `<button type="button" class="chip" data-amount="${n}">${n.toLocaleString("en-US")}</button>`).join("")}</div>
-        <button type="button" class="button button-orange game-support">${e(ML.data().donation.supportButton)} <span>↗</span></button>
+        <button type="button" class="button button-orange game-support">${e(ML.data().donation.supportButton)} <span> </span></button>
         <p class="game-note">${e(g.note)}</p>
       </div>
       <div class="game-doll">

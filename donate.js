@@ -42,7 +42,7 @@
         <p class="pay-error" id="pay-error" role="alert"></p>
         <button type="submit" class="button button-orange" id="pay-button"></button>
       </form>
-      <a class="pay-whatsapp" href="${e(ML.data().site.donationWhatsapp)}" target="_blank" rel="noopener">${e(d.whatsappButton)} ↗</a>`;
+      <a class="pay-whatsapp" href="${e(ML.data().site.donationWhatsapp)}" target="_blank" rel="noopener">${e(d.whatsappButton)} </a>`;
 
     const form = ML.$("#pay-form"), input = ML.$("#pay-amount"), error = ML.$("#pay-error");
     const chosen = () => d.channels[form.querySelector('[name="channel"]:checked')?.value];
@@ -81,7 +81,7 @@
       <h2 id="donation-title">${ML.esc(p.successTitle)}</h2>
       <p>${ML.esc(fill(p.successText, values))}</p>
       <p><em>${ML.esc(ML.data().home.game.blessing)}</em></p>
-      <button type="button" class="button button-orange" id="share-button">${ML.esc(p.shareButton)} <span>↗</span></button>
+      <button type="button" class="button button-orange" id="share-button">${ML.esc(p.shareButton)} <span> </span></button>
       <button type="button" class="button button-outline" data-close-modal>${ML.esc(p.closeButton)}</button>
       <p id="share-status" aria-live="polite"></p></div>`;
     ML.$("#share-button").addEventListener("click", share);

@@ -19,7 +19,7 @@
     "brandFirst": "MTOTO",
     "brandJoiner": "&",
     "brandLast": "LISHE",
-    "donationWhatsapp": "https://wa.me/255765517052?text=Hello%20Mtoto%20na%20Lishe,%20I%20would%20like%20to%20support%20the%20children",
+    "donationWhatsapp": "https://wa.me/255655675269?text=Hello%20Mtoto%20na%20Lishe,%20I%20would%20like%20to%20support%20the%20children",
     "loadingText": "A brighter tomorrow is growing…"
   },
   "settings": {
@@ -152,62 +152,62 @@
       "titleHighlight": "stronger & healthier.",
       "lead": "We are a youth-led programme providing quality morning meals to children in orphanages, so they can grow healthier, more energetic and full of hope.",
       "exploreButton": "Explore our impact",
-      "sideText": "TANZANIA · COMMUNITY · CARE",
+      "sideText": " ",
       "slides": [
         {
           "image": "images/child-1.jpg",
-          "caption": "Child smiling"
+          "caption": "Children are our future."
         },
         {
           "image": "images/child-2.jpg",
-          "caption": "Child eating"
+          "caption": "Children are worth every healthy meal."
         },
         {
           "image": "images/child-3.jpg",
-          "caption": "Child at table"
+          "caption": "Children are stronger when they are well fed."
         },
         {
           "image": "images/child-4.jpg",
-          "caption": "Child smiling"
+          "caption": "Children are eager to learn and grow."
         },
         {
           "image": "images/child-5.jpg",
-          "caption": "Child playing"
+          "caption": "Children are full of dreams."
         },
         {
           "image": "images/child-6.jpg",
-          "caption": "Child studying"
+          "caption": "Children are happiest when they feel cared for."
         },
         {
           "image": "images/child-7.jpg",
-          "caption": "Child outdoors"
+          "caption": "Children are the heart of our community."
         },
         {
           "image": "images/child-8.jpg",
-          "caption": "Child eating"
+          "caption": "Children are deserving of a healthy start."
         },
         {
           "image": "images/child-9.jpg",
-          "caption": "Child smiling"
+          "caption": "Children are a promise worth protecting."
         },
         {
           "image": "images/child-10.jpg",
-          "caption": "Child playing"
+          "caption": "Children are brighter learners after a good breakfast."
         }
       ]
     },
     "ticker": {
       "_help": "Moving words strip",
       "items": [
-        "MTOTO = CHILD",
-        "LISHE = NUTRITION",
+        "LET'S SHOW THEM LOVE",
+        "IF WE STAND TOGETHER WE CAN",
         "MORNING MEALS FOR CHILDREN"
       ]
     },
     "purpose": {
       "_help": "Our purpose block and figures",
-      "label": "01 — OUR PURPOSE",
-      "note": "\"Mtoto na Lishe\" is Swahili for \"a child and nutrition\".",
+      "label": "WELCOME TO MTOTO & LISHE",
+      "note": "\"Mtoto na Lishe\" is Swahili for \"a child and nutrition\". This is a a movement born from young Tanzanians who believe no child should have to learn, play or grow on an empty stomach, Mtoto na Lishe turns local ingredients into nourishing porridge for children aged 6 months to 10 years. We pair good food with practical knowledge, standing beside parents, caregivers and communities so that healthy habits last beyond a single meal. Every bowl carries a simple promise: a stronger child today, and a brighter Tanzania tomorrow.",
       "title": "Nourishing children in orphanages,",
       "titleHighlight": "so they can thrive.",
       "text": "Many children in orphanages start the day without a proper breakfast. For five years our group of young people has visited orphanages in Dar es Salaam, Kibaha, Bagamoyo and Kisarawe. Mtoto na Lishe turns that experience into a focused programme: fortified porridge for older children and a ready-to-use nutritional paste for the youngest, starting in Dar es Salaam and the Coast Region.",
@@ -234,7 +234,7 @@
       "title": "Hunger should not start the school day",
       "text": "Without milk or fortified porridge, children face morning hunger, weak immunity, poor concentration and stunted growth. A consistent breakfast helps change that.",
       "button": "Join our community",
-      "link": "https://wa.me/255765517052?text=Hello%20Mtoto%20na%20Lishe,%20I%20would%20like%20to%20join%20your%20community"
+      "link": "https://wa.me/255655675269?text=Hello%20Mtoto%20na%20Lishe,%20I%20would%20like%20to%20join%20your%20community"
     },
     "shop": {
       "_help": "ROTATING PRODUCTS. To add one: copy a { ... } block, change id (unique), name, price (numbers only), image and description. It joins the ring, cart and order form by itself. Use PNG pictures without background. 'fallback' shows only while the picture file is missing.",
@@ -250,7 +250,7 @@
       "checkout": {
         "_help": "Order form. orderEndpoint: paste a form address (for example from formspree.io) to receive orders by email. While empty, orders are a DEMO and are sent nowhere (the buyer can still send it on WhatsApp).",
         "orderEndpoint": "",
-        "whatsappNumber": "255765517052",
+        "whatsappNumber": "255655675269",
         "eyebrow": "YOUR ORDER",
         "title": "Checkout",
         "quantityLabel": "Quantity",
@@ -384,11 +384,11 @@
   "about": {
     "_help": "SECTION 6 - OUR STORY PAGE",
     "hero": {
-      "eyebrow": "OUR STORY · OUR PURPOSE",
+      "eyebrow": "OUR STORY  , OUR PURPOSE",
       "titleStart": "Together,",
       "titleHighlight": "we nourish",
       "titleEnd": "the future.",
-      "text": "Mtoto & Lishe is a youth-led nutrition initiative dedicated to combating undernutrition among children living in orphanages.",
+      "text": "Started just like a passion, a shared wish among young Tanzanians to see every child eat well, Mtoto na Lishe has grown into a youth-led movement for child nutrition. What began with concern for the children around us became a commitment to turn local ingredients into nourishing porridge and simple nutrition knowledge into everyday practice. Today we work alongside parents, caregivers and communities, because we believe a well-fed child can learn, play and dream without limits. Our passion started the journey, and every child keeps it going.",
       "image": "images/about-hero.jpg",
       "caption": "Nourishing the children we serve"
     },
@@ -573,7 +573,7 @@
   "work": {
     "_help": "SECTION 7 - OUR IMPACT PAGE",
     "hero": {
-      "eyebrow": "OUR WORK · OUR IMPACT",
+      "eyebrow": "OUR WORK  , OUR IMPACT",
       "title": "Impacting lives,",
       "titleHighlight": "one meal at a time.",
       "text": "Our work centres on consistent morning nutrition for children in orphanages. Our planned activities include:",
@@ -754,7 +754,7 @@
           "tag": "PARTNERSHIP WE ARE SEEKING",
           "text": "Young people and community members who give time and skills.",
           "buttonText": "Volunteer",
-          "link": "https://wa.me/255765517052?text=Hello,%20I%20want%20to%20volunteer%20for%20Mtoto%20na%20Lishe"
+          "link": "https://wa.me/255655675269?text=Hello,%20I%20want%20to%20volunteer%20for%20Mtoto%20na%20Lishe"
         }
       ]
     },
@@ -866,7 +866,7 @@
     "phoneIcon": "icons/phone.svg",
     "phoneButton": {
       "text": "Volunteer on WhatsApp",
-      "link": "https://wa.me/255765517052?text=hey%2C%20i%20want%20to%20volunteer%20for%20mtoto%20na%20lishe"
+      "link": "https://wa.me/255655675269?text=hey%2C%20i%20want%20to%20volunteer%20for%20mtoto%20na%20lishe"
     },
     "addressLabel": "Visit / Post",
     "address": "Dar es Salaam, Tanzania",
@@ -917,7 +917,7 @@
         },
         {
           "name": "WhatsApp",
-          "url": "https://wa.me/255765517052",
+          "url": "https://wa.me/255655675269",
           "symbol": "◉",
           "icon": ""
         }

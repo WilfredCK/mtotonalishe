@@ -87,7 +87,7 @@
       node.classList.add("pop");
       const external = /^https?:/i.test(partner.link || "");
       note.innerHTML = `<small>${e(partner.tag)}</small><h3>${e(partner.name)}</h3><p>${e(partner.text)}</p>` + (partner.link
-        ? `<a class="button button-orange" href="${e(partner.link)}"${external ? ' target="_blank" rel="noopener"' : ""}>${e(partner.buttonText)} <span>↗</span></a>`
+        ? `<a class="button button-orange" href="${e(partner.link)}"${external ? ' target="_blank" rel="noopener"' : ""}>${e(partner.buttonText)} <span> </span></a>`
         : `<span class="orbit-soon">Website coming soon</span>`);
       note.inert = false;
       position(node);

@@ -50,7 +50,7 @@
       <div class="ring-controls">${ML.dots("ring")}<button type="button" class="ring-arrow ring-play" aria-label="Pause rotation">❚❚</button></div>
       <div class="ring-choices" role="group" aria-label="Choose a product">${items.map((p, i) => `<button type="button" class="ring-choice" data-choice="${i}">${esc(p.name)}</button>`).join("")}</div>
       <div class="ring-info"><div><h3></h3><strong></strong><p></p></div>
-        <div class="ring-buttons"><button type="button" class="button button-green ring-add">${esc(shop.addButton)}</button><button type="button" class="button button-orange ring-buy">${esc(shop.buyButton)} <span>↗</span></button></div></div></div>`;
+        <div class="ring-buttons"><button type="button" class="button button-green ring-add">${esc(shop.addButton)}</button><button type="button" class="button button-orange ring-buy">${esc(shop.buyButton)} <span> </span></button></div></div></div>`;
   }
 
   /* ---------- 3. RING MOVEMENT ----------------------------------------- */
@@ -168,7 +168,7 @@
         <span class="pay-label">${esc(c.channelLabel)}</span>
         <div class="pay-channels">${channels.map((ch, i) => `<label class="pay-channel"><input type="radio" name="channel" value="${i}" ${String(i) === typed.channel ? "checked" : ""}>${ML.icon(ch.icon)}<span>${esc(ch.name)}<b>${esc(ch.value)}</b></span></label>`).join("")}</div>
         <p class="pay-error" role="alert"></p>
-        <button type="submit" class="button button-orange">${esc(c.placeButton)} · ${money(total())}</button>
+        <button type="submit" class="button button-orange">${esc(c.placeButton)}  , ${money(total())}</button>
       </form>`;
 
     const form = $("#order-form");
@@ -219,7 +219,7 @@
     }
 
     $("#donation-body").innerHTML = `<div class="pay-state" role="status"><h2 id="donation-title">${esc(sent ? c.sentTitle : c.demoTitle)}</h2><p>${esc(sent ? c.sentText : c.demoText)}</p>
-      <a class="button button-orange" href="${esc(whatsapp)}" target="_blank" rel="noopener">${esc(c.whatsappButton)} <span>↗</span></a>
+      <a class="button button-orange" href="${esc(whatsapp)}" target="_blank" rel="noopener">${esc(c.whatsappButton)} <span> </span></a>
       <button type="button" class="button button-outline" data-close-modal>${esc(c.closeButton)}</button></div>`;
     if (sent) Object.keys({ ...cart }).forEach(id => setQuantity(id, 0)); // a demo keeps the cart
   }
